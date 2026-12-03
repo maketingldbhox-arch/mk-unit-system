@@ -633,23 +633,6 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
   body.ac-printing .ac-fr:last-child{break-after:auto;page-break-after:auto}
   body.ac-printing .ac-pg{transform:none;box-shadow:none}
 }
-/* ---------- ລະບົບຊ່ວຍຂຽນເອກະສານ (iframe ເຕັມພື້ນທີ່ ສົມມາດກັບໜ້າຕ່າງ) ---------- */
-.doc-shell{display:flex;flex-direction:column;height:calc(100vh - var(--top-h) - 48px);height:calc(100dvh - var(--top-h) - 48px);min-height:520px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.doc-bar{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;border-bottom:1px solid var(--line);flex:none}
-.doc-ic{width:40px;height:40px;border-radius:12px;background:var(--brand-l);display:grid;place-items:center;flex:none}
-.doc-ic svg{width:21px;height:21px;fill:none;stroke:var(--brand);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.doc-ttl{flex:1;min-width:0}.doc-ttl h2{margin:0;font-size:17px;line-height:1.35}
-.doc-ttl span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.doc-acts{display:flex;gap:8px;flex:none}.doc-acts .btn{min-height:40px;padding:8px 14px;text-decoration:none}
-.doc-ext{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.doc-fw{position:relative;flex:1;min-height:0;background:var(--bg)}
-.doc-fw iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
-.doc-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--mute);background:var(--bg);z-index:1;transition:opacity .25s}
-.doc-ld[hidden]{display:none}
-.doc-sp{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:docspin .8s linear infinite}
-@keyframes docspin{to{transform:rotate(360deg)}}
-@media (max-width:640px){.doc-shell{height:calc(100vh - var(--top-h) - 28px);height:calc(100dvh - var(--top-h) - 28px)}}
-@media (max-width:860px){.doc-bar{padding:10px 10px 10px 12px;gap:10px}.doc-ic{width:34px;height:34px}.doc-ttl h2{font-size:15.5px}.doc-acts .btn{padding:8px 10px}.doc-acts .btn span{display:none}}
 /* ---------- ລາຍງານເງິນຝາກປະຈຳ ---------- */
 .bl-rst svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fd-dl{display:inline-block;padding:2px 8px;border-radius:99px;font:700 11.5px/1.5 var(--f-num);white-space:nowrap}
@@ -698,7 +681,6 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
     <button class="tab" data-pg="acs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.6A9 9 0 0 1 20.4 9H15z"/></svg><span>ລາຍງານຍອດລວມບັນຊີ ແຍກຕາມສະກຸນເງິນ</span></button>
     <button class="tab" data-pg="fd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1.2M15.5 11.5h-1.2M7 19v2M17 19v2"/></svg><span>ລາຍງານເງິນຝາກປະຈຳ</span></button>
     <button class="tab" data-pg="int"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>ຄຳນວນດອກເບ້ຍ</span></button>
-    <button class="tab" data-pg="doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h3"/><path d="M20.5 13.5l-4 4-2 .5.5-2 4-4a1.06 1.06 0 0 1 1.5 1.5z"/></svg><span>ລະບົບຊ່ວຍຂຽນເອກະສານ</span></button>
     <div class="snav-sep">ລາຍງານປະຈຳອາທິດ</div>
     <button class="tab on" data-pg="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><span>ລາຍງານ</span></button>
     <button class="tab" data-pg="entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>ປ້ອນຂໍ້ມູນປະຈຳອາທິດ</span></button>
@@ -865,22 +847,6 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
       </div>
     </div>
     <div class="card in-rates" id="inRates"></div>
-  </section>
-
-  <!-- ================= ລະບົບຊ່ວຍຂຽນເອກະສານ (ແອັບແຍກ · ສະແດງພາຍໃນ) ================= -->
-  <section class="page" id="pg-doc">
-    <div class="doc-shell">
-      <div class="doc-bar">
-        <span class="doc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h3"/></svg></span>
-        <div class="doc-ttl"><h2>ລະບົບຊ່ວຍຂຽນເອກະສານ</h2><span>ໜັງສືສະເໜີ · ໃບຢັ້ງຢືນການຈ່າຍເງິນ · ທະບຽນເອກະສານ</span></div>
-        <div class="doc-acts">
-          <button class="btn ghost bl-rst" id="docReload" type="button" title="ໂຫຼດລະບົບນີ້ຄືນ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>ໂຫຼດໃໝ່</span></button>
-          <a class="btn ghost" id="docOpen" target="_blank" rel="noopener" title="ຖ້າບໍ່ສະແດງ ຫຼື ໃຫ້ເຂົ້າສູ່ລະບົບ Google ຊ້ຳ — ເປີດໃນແຖບໃໝ່"><svg class="doc-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>ແຖບໃໝ່</span></a>
-        </div>
-      </div>
-      <div class="doc-fw"><div class="doc-ld" id="docLd"><span class="doc-sp"></span><span>ກຳລັງໂຫຼດ ລະບົບຊ່ວຍຂຽນເອກະສານ...</span></div>
-        <iframe id="docFrame" title="ລະບົບຊ່ວຍຂຽນເອກະສານ" allow="clipboard-read; clipboard-write"></iframe></div>
-    </div>
   </section>
 
   <!-- ================= REPORT ================= -->
@@ -1156,7 +1122,6 @@ function go(pg){
   if(pg==='int')inRender();
   if(pg==='acs')acFit();
   if(pg==='fd')fdFit();
-  if(pg==='doc')docLoad();
 }
 
 /* ===================== periods ===================== */
@@ -2777,17 +2742,6 @@ blEl('fdReset').onclick=()=>{
   blEl('fdPdf').disabled=blEl('fdPrint').disabled=blEl('fdReset').disabled=true;
   toast('ລ້າງຂໍ້ມູນແລ້ວ — ອັບໂຫຼດໄຟລ໌ໃໝ່ໄດ້ເລີຍ');
 };
-
-/* ---------- ລະບົບຊ່ວຍຂຽນເອກະສານ: ສະແດງແອັບແຍກ ໃນ iframe (ໂຫຼດເມື່ອເປີດໜ້າຄັ້ງທຳອິດ) ---------- */
-const DOC_URL=['https:','','script.google.com','macros','s','AKfycbxlkIdR__2_3SZxa_geqe53H1LZkO8yk4ZNvRpjKVjyn5_LAK-letfpYuVHHhbiYwLVAQ','exec'].join('/');
-blEl('docOpen').href=DOC_URL;
-function docLoad(force){
-  const f=blEl('docFrame');
-  if(f.getAttribute('src')&&!force)return;
-  blEl('docLd').hidden=false;f.setAttribute('src',DOC_URL+'?embed=1'+(force?'&t='+Date.now():''));
-}
-blEl('docFrame').addEventListener('load',()=>{if(blEl('docFrame').getAttribute('src'))blEl('docLd').hidden=true});
-blEl('docReload').onclick=()=>docLoad(true);
 
 /* ===================== ຄຳນວນດອກເບ້ຍເງິນຝາກ (ອັດຕາ LDB · ອັບເດດ 02/08/2023) ===================== */
 const IN_RATES={
