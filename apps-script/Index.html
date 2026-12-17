@@ -812,6 +812,7 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
         <span style="flex:1"></span>
         <button class="btn ghost bl-rst" id="fdReset" disabled title="ລ້າງຂໍ້ມູນທີ່ອັບໂຫຼດ ແລະ ເລີ່ມໃໝ່"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <button class="btn ghost" id="fdPrint" disabled>ພິມ</button>
+        <button class="btn ghost" id="fdXlsx" disabled title="ສະຫຼຸບ, ລາຍການທັງໝົດ, ໃກ້ຄົບກຳນົດ ແລະ ຈັດອັນດັບແຕ່ລະສະກຸນ">ດາວໂຫຼດ Excel</button>
         <button class="btn pri" id="fdPdf" disabled>ດາວໂຫຼດ PDF</button>
       </div>
       <div id="fdMsgs"></div>
@@ -2652,7 +2653,7 @@ function fdRender(){
   const out=blEl('fdPages');out.innerHTML='';
   pages.forEach(p=>{const fr=document.createElement('div');fr.className='ac-fr';fr.appendChild(p);out.appendChild(fr)});
   host.remove();fdFit();
-  blEl('fdPdf').disabled=blEl('fdPrint').disabled=blEl('fdReset').disabled=false;
+  blEl('fdPdf').disabled=blEl('fdPrint').disabled=blEl('fdXlsx').disabled=blEl('fdReset').disabled=false;loadXlsxLib();
   blEl('fdCount').textContent=acInt(S.N)+' ສັນຍາ · '+S.order.length+' ສະກຸນເງິນ · '+pages.length+' ໜ້າ A4';
   const ok=S.per.every(r=>r.ok!==false&&r.okI!==false);
   fdMsg(ok?'ok':'warn',ok?'ສ້າງລາຍງານແລ້ວ — ຍອດເງິນຝາກ ແລະ ດອກເບ້ຍ ກົງກັບແຖວ Total ຂອງໄຟລ໌.':'ສ້າງລາຍງານແລ້ວ — ມີສະກຸນທີ່ຍອດບໍ່ກົງກັບແຖວ Total ໃນໄຟລ໌ (ເບິ່ງຂໍ້ສຸດທ້າຍໃນລາຍງານ).');
@@ -2700,6 +2701,64 @@ async function fdPdf(){
     await pgPdf([...wrap.querySelectorAll('.ac-pg')],fname,'ລາຍງານເງິນຝາກປະຈຳ ແຍກຕາມສະກຸນເງິນ',blEl('fdPdf'),m=>fdMsg('err',esc(m)+' — ລອງໃຊ້ປຸ່ມ "ພິມ" → Save as PDF'));
   }finally{wrap.classList.remove('exp')}
 }
+/* ---------- ສົ່ງອອກ Excel (.xlsx) ---------- */
+const fdXD=ms=>ms==null?null:{v:Math.round(ms/864e5)+25569,z:'dd/mm/yyyy'};
+const fdXSt=d=>d==null?'—':d<0?'ຄົບກຳນົດແລ້ວ':d===0?'ຄົບມື້ນີ້':FD_BK.find(b=>b[1](d))[0];
+const fdXA=v=>({v:Math.round((+v||0)*100)/100,z:'#,##0.00'}),fdXI=v=>({v:+v||0,z:'#,##0'}),fdXR=v=>({v:Math.round((+v||0)*100)/100,z:'0.00'});
+function fdXWs(rows,cols,filter){
+  const isF=c=>c!=null&&typeof c==='object'&&'v' in c;
+  const ws=XLSX.utils.aoa_to_sheet(rows.map(r=>r.map(c=>isF(c)?c.v:c)));
+  rows.forEach((r,R)=>r.forEach((c,C)=>{if(isF(c)&&c.z){const x=ws[XLSX.utils.encode_cell({r:R,c:C})];if(x)x.z=c.z}}));
+  ws['!cols']=cols.map(w=>({wch:w}));
+  if(filter)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:filter.r,c:0},e:{r:rows.length-1,c:cols.length-1}})};
+  return ws;
+}
+async function fdXlsx(){
+  const S=FD.S;if(!S)return;
+  const btn=blEl('fdXlsx'),lbl=btn.textContent;btn.disabled=true;btn.textContent='ກຳລັງສ້າງ…';
+  try{
+    if(!await blWaitLib()){fdMsg('err','ໂຫຼດໄລບຣາຣີ Excel ບໍ່ໄດ້ — ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.');return}
+    const unit=blEl('fdUnit').value.trim()||'ໜ່ວຍບໍລິການ',P=S.per,nN=S.near.filter(r=>r.days>=0).length,ovN=S.rows.filter(r=>r.days!=null&&r.days<0).length;
+    const wb=XLSX.utils.book_new();
+    /* 1) ສະຫຼຸບ */
+    const s=[['ທະນາຄານພັດທະນາລາວ (LDB)'],[unit+(FD.branch?' ('+FD.branch+')':'')],['ລາຍງານເງິນຝາກປະຈຳ ແຍກຕາມສະກຸນເງິນ'],
+      ['ຂໍ້ມູນ ນັບຮອດວັນທີ',fdXD(S.asOf)],['ແຫຼ່ງຂໍ້ມູນ',FD.fileName.replace(/\.csv$/i,'')+' (T24)'],['ແຈ້ງເຕືອນໃກ້ຄົບກຳນົດ ພາຍໃນ (ວັນ)',S.nearN],
+      ['ສັນຍາທັງໝົດ',fdXI(S.N)],['ລູກຄ້າ (ບໍ່ຊ້ຳ)',fdXI(S.uniq)],['ໃກ້ຄົບກຳນົດ ≤'+S.nearN+' ວັນ (ສັນຍາ)',fdXI(nN)],['ຄົບກຳນົດແລ້ວ (ສັນຍາ)',fdXI(ovN)],[],
+      ['1. ສະຫຼຸບແຍກຕາມສະກຸນເງິນ'],
+      ['ສະກຸນເງິນ','ສັນຍາ','ລູກຄ້າ','ຍອດເງິນຝາກ','ດອກເບ້ຍເມື່ອຄົບກຳນົດ','ອັດຕາສະເລ່ຍ (%)','ໃກ້ຄົບ ≤'+S.nearN+' ວັນ (ສັນຍາ)','ໃກ້ຄົບ (ຍອດເງິນ)','ຄົບແລ້ວ (ສັນຍາ)','ຄົບແລ້ວ (ຍອດເງິນ)','Total ໃນໄຟລ໌','ກົງກັບໄຟລ໌']];
+    P.forEach(r=>s.push([r.c,fdXI(r.n),fdXI(r.cust),fdXA(r.amt),fdXA(r.int),fdXR(r.rate),fdXI(r.nearN),fdXA(r.nearAmt),fdXI(r.ovN),fdXA(r.ovAmt),r.file==null?'–':fdXA(r.file),r.ok==null?'–':r.ok?'✓':'✗']));
+    s.push(['ລວມ',fdXI(S.N),fdXI(S.uniq),'ບໍ່ລວມຂ້າມສະກຸນ',null,null,fdXI(nN),null,fdXI(ovN)],[],['2. ແຍກຕາມໄລຍະຝາກ'],['ໄລຍະ','ສະກຸນເງິນ','ສັນຍາ','ຍອດເງິນ','ອັດຕາສະເລ່ຍ (%)']);
+    S.terms.forEach(t=>S.order.filter(c=>t.c[c]).forEach(c=>{const x=t.c[c];s.push([t.l,c,fdXI(x.n),fdXA(x.amt),fdXR(x.amt?x.ra/x.amt:0)])}));
+    s.push([],['3. ກຳນົດຄົບກຳນົດ (ນັບຈາກ '+fdD(S.asOf)+')'],['ເຫຼືອອີກ','ສະກຸນເງິນ','ສັນຍາ','ຍອດເງິນ']);
+    S.bk.forEach(b=>S.order.filter(c=>b.c[c]).forEach(c=>{const x=b.c[c];s.push([b.l,c,fdXI(x.n),fdXA(x.amt)])}));
+    s.push([],['* ລູກຄ້າບາງຄົນມີຫຼາຍສັນຍາ ຫຼື ຫຼາຍສະກຸນ ຈຶ່ງນັບແບບບໍ່ຊ້ຳ. ອັດຕາສະເລ່ຍ ຖ່ວງນ້ຳໜັກຕາມຍອດເງິນ. ຍອດເງິນສະແດງຕາມສະກຸນເດີມ.']);
+    XLSX.utils.book_append_sheet(wb,fdXWs(s,[30,12,10,20,20,14,18,18,14,18,18,10]),'ສະຫຼຸບ');
+    /* 2) ລາຍການທັງໝົດ */
+    const all=S.rows.slice().sort((a,b)=>S.order.indexOf(a.cur)-S.order.indexOf(b.cur)||b.amt-a.amt);
+    const L=[['ລຳດັບ','ສະກຸນເງິນ','ອັນດັບ (ໃນສະກຸນ)','Customer ID','ຊື່ລູກຄ້າ','ເລກສັນຍາ','ສັນຍາເກົ່າ','Category','ໄລຍະຝາກ','ອັດຕາ (%)','ຍອດເງິນ','ດອກເບ້ຍເມື່ອຄົບກຳນົດ',
+      'ວັນເປີດບັນຊີ','ວັນຕໍ່ສັນຍາຫຼ້າສຸດ','ວັນຄົບກຳນົດ','ເຫຼືອອີກ (ວັນ)','ສະຖານະ','Rollover','ບັນຊີຮັບດອກເບ້ຍ','Account officer','Referral']];
+    all.forEach((r,i)=>L.push([i+1,r.cur,r.rank,r.cid,r.name,r.no,r.old,r.cat,r.tl,fdXR(r.rate),fdXA(r.amt),fdXA(r.int),fdXD(r.start),fdXD(r.roll),fdXD(r.end),r.days,fdXSt(r.days),r.rflag,r.liq,r.off,r.ref]));
+    XLSX.utils.book_append_sheet(wb,fdXWs(L,[7,9,9,13,34,18,18,10,10,9,18,16,12,12,12,10,14,9,18,14,12],{r:0}),'ລາຍການທັງໝົດ');
+    /* 3) ໃກ້ຄົບກຳນົດ */
+    const N=[['ໃກ້ຄົບກຳນົດ ພາຍໃນ '+S.nearN+' ວັນ ນັບຈາກ '+fdD(S.asOf)+(S.near.some(r=>r.days<0)?' (ລວມສັນຍາທີ່ຄົບແລ້ວ)':'')],
+      ['#','ສະກຸນເງິນ','Customer ID','ຊື່ລູກຄ້າ','ເລກສັນຍາ','ໄລຍະຝາກ','ອັດຕາ (%)','ຍອດເງິນ','ວັນເປີດບັນຊີ','ວັນຄົບກຳນົດ','ເຫຼືອອີກ (ວັນ)','ສະຖານະ','Rollover']];
+    S.near.forEach((r,i)=>N.push([i+1,r.cur,r.cid,r.name,r.no,r.tl,fdXR(r.rate),fdXA(r.amt),fdXD(r.start),fdXD(r.end),r.days,fdXSt(r.days),r.rflag]));
+    if(!S.near.length)N.push(['ບໍ່ມີສັນຍາທີ່ຈະຄົບກຳນົດພາຍໃນ '+S.nearN+' ວັນ']);
+    XLSX.utils.book_append_sheet(wb,fdXWs(N,[5,9,13,34,18,10,9,18,12,12,10,14,9],S.near.length?{r:1}:null),'ໃກ້ຄົບກຳນົດ');
+    /* 4) ຈັດອັນດັບ ແຍກແຕ່ລະສະກຸນ */
+    P.forEach(p=>{
+      const R=[['ຈັດອັນດັບເງິນຝາກປະຈຳ — '+acCur(p.c)+' ('+p.n+' ສັນຍາ)'],['ອັນດັບ','Customer ID','ຊື່ລູກຄ້າ','ເລກສັນຍາ','ໄລຍະຝາກ','ອັດຕາ (%)','ຍອດເງິນ ('+p.c+')','ດອກເບ້ຍເມື່ອຄົບກຳນົດ','ວັນເປີດບັນຊີ','ວັນຄົບກຳນົດ','ເຫຼືອອີກ (ວັນ)','ສະຖານະ']];
+      p.list.forEach(r=>R.push([r.rank,r.cid,r.name,r.no,r.tl,fdXR(r.rate),fdXA(r.amt),fdXA(r.int),fdXD(r.start),fdXD(r.end),r.days,fdXSt(r.days)]));
+      R.push(['ລວມ',null,null,null,null,fdXR(p.rate),fdXA(p.amt),fdXA(p.int)]);
+      XLSX.utils.book_append_sheet(wb,fdXWs(R,[8,13,34,18,10,9,18,16,12,12,10,14]),String(p.c).replace(/[\\\/?*\[\]:]/g,'').slice(0,31)||'CUR');
+    });
+    const v=(blEl('fdDate').value||today()).replace(/-/g,'');
+    XLSX.writeFile(wb,(FD.branch||'MKX')+'_Fixed_Deposit_'+v+'.xlsx');
+    toast('ດາວໂຫຼດ Excel ແລ້ວ');
+  }catch(e){fdMsg('err','ສ້າງໄຟລ໌ Excel ບໍ່ໄດ້: '+esc(e.message))}
+  finally{btn.textContent=lbl;btn.disabled=!FD.S}
+}
+blEl('fdXlsx').addEventListener('click',fdXlsx);
 blEl('fdFile').addEventListener('change',e=>{fdLoad(e.target.files[0]);e.target.value=''});
 ['dragenter','dragover'].forEach(ev=>blEl('fdDrop').addEventListener(ev,e=>{e.preventDefault();blEl('fdDrop').classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>blEl('fdDrop').addEventListener(ev,e=>{e.preventDefault();blEl('fdDrop').classList.remove('over')}));
@@ -2739,7 +2798,7 @@ blEl('fdReset').onclick=()=>{
   blEl('fdCards').innerHTML='';blEl('fdNear').innerHTML='';blEl('fdTbody').innerHTML='';blEl('fdListCard').hidden=true;blEl('fdPages').innerHTML='';
   fdMsg('','');blEl('fdCount').textContent='ຍັງບໍ່ມີໄຟລ໌';blEl('fdSort').value='amt';blEl('fdQ').value='';
   blEl('fdDrop').classList.remove('loaded');rstTxt(['fdTitle','fdHint']);blEl('fdDate').value='';blEl('fdNearN').value='30';blEl('fdUnit').value='ໜ່ວຍບໍລິການເມືອງຄອບ';
-  blEl('fdPdf').disabled=blEl('fdPrint').disabled=blEl('fdReset').disabled=true;
+  blEl('fdPdf').disabled=blEl('fdPrint').disabled=blEl('fdXlsx').disabled=blEl('fdReset').disabled=true;
   toast('ລ້າງຂໍ້ມູນແລ້ວ — ອັບໂຫຼດໄຟລ໌ໃໝ່ໄດ້ເລີຍ');
 };
 
