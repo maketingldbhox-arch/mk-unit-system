@@ -700,10 +700,13 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
 .cr-t tr.tot td{font-weight:700;border-bottom-color:var(--mute)}.cr-t tr.neg td{color:var(--dn)}
 .cr-n{margin:6px 0 0;padding-left:1.3em;font-size:14px;line-height:1.7}.cr-n li{margin:4px 0}
 .cr-c .seg button{padding:6px 11px;font-size:12.5px}
+.cr-p th.l,.cr-p td.l{text-align:left}.cr-p td{vertical-align:middle}.cr-p .nm b{display:block;font-weight:700}.cr-p .nm small{display:block;color:var(--mute);font:500 11.5px var(--f-num)}
+.cr-p .cc{display:block;font:500 12.5px/1.6 var(--f-num)}
+.cr-g{display:inline-block;min-width:24px;text-align:center;border-radius:6px;font:700 12.5px/1.8 var(--f-num);color:#fff;background:var(--cr1)}.cr-g.gB{background:var(--cr2);color:#3a2500}
 @media (max-width:1240px){.cr-k{grid-template-columns:repeat(6,minmax(0,1fr))}.cr-k>div{grid-column:span 2}.cr-k>div:nth-child(-n+2){grid-column:span 3}}
 @media (max-width:1180px){.cr-2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-k>div,.cr-k>div:nth-child(-n+2){grid-column:auto}.cr-k>div:first-child{grid-column:1/-1}.cr-k .v{font-size:20px}
-  .cr-r{grid-template-columns:minmax(0,1fr) auto 3.8em;gap:2px 10px}.cr-r .t{grid-column:1/-1;grid-row:2}.cr-c{padding:14px}.cr-t{font-size:12px}.cr-t th{font-size:11px}.cr-t th,.cr-t td{padding-left:4px;padding-right:4px}.cr-m{gap:3px}.cr-ml{gap:3px}.cr-ml span{font-size:10.5px}}
+  .cr-r{grid-template-columns:minmax(0,1fr) auto 3.8em;gap:2px 10px}.cr-r .t{grid-column:1/-1;grid-row:2}.cr-c{padding:14px}#crDash .cr-p th:nth-child(4),#crDash .cr-p td:nth-child(4),#crDash .cr-p th:nth-child(5),#crDash .cr-p td:nth-child(5){display:none}#crDash .cr-p .nm{white-space:normal}.cr-t{font-size:12px}.cr-t th{font-size:11px}.cr-t th,.cr-t td{padding-left:4px;padding-right:4px}.cr-m{gap:3px}.cr-ml{gap:3px}.cr-ml span{font-size:10.5px}}
 /* ໜ້າ A4 (PDF): ສີສະຫວ່າງ ແລະ ຂະໜາດຄົງທີ່ ບໍ່ຂຶ້ນກັບໜ້າຈໍ */
 .ac-pg .cr{--card:#fff;--ink:#1d2633;--mute:#5b6675;--line:#dde3ea;--dn:#b8453a;--up:#1c7444;margin-bottom:9px}
 .ac-pg .cr-lead{font-size:12.5px;line-height:1.65}
@@ -720,6 +723,7 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
 .ac-pg .cr-n{font-size:10.5px;margin-top:3px}.ac-pg .cr-n li{margin:2px 0}
 .ac-pg .cr,.ac-pg .cr *{font-family:'Noto Sans Lao','Noto Sans',sans-serif}
 .ac-pg .cr-k .v{line-height:1.5}.ac-pg .cr-r .n,.ac-pg .cr-r .p,.ac-pg .cr-l .n,.ac-pg .cr-l b{line-height:1.55}
+.ac-pg .cr-p .nm small{font-size:8.5px;line-height:1.3}.ac-pg .cr-p .cc{font-size:9.5px;line-height:1.5}.ac-pg .cr-g{font-size:9.5px;min-width:18px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -886,7 +890,7 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
     <div class="card pad">
       <h2 class="pt" style="margin-bottom:4px">CRB Report — ສະຫຼຸບເງິນຝາກ, ເງິນສົດ ແລະ ຜົນດຳເນີນງານ</h2>
       <div class="hint bl-priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        ອັບໂຫຼດໄຟລ໌ CRB (.xlsx) ຈາກ T24 — ປະມວນຜົນໃນ browser ຂອງທ່ານເທົ່ານັ້ນ, ບໍ່ບັນທຶກລົງຖານຂໍ້ມູນ ແລະ ບໍ່ສະແດງຊື່ລູກຄ້າ.</div>
+        ອັບໂຫຼດໄຟລ໌ CRB (.xlsx) ຈາກ T24 — ປະມວນຜົນໃນ browser ຂອງທ່ານເທົ່ານັ້ນ, ບໍ່ບັນທຶກລົງຖານຂໍ້ມູນ. ຊື່ລູກຄ້າຈະຢູ່ໃນ PDF ກໍ່ຕໍ່ເມື່ອເປີດປຸ່ມ "ໃສ່ຊື່ໃນ PDF".</div>
       <label class="bl-drop" id="crDrop">
         <input type="file" id="crFile" accept=".xlsx,.xls,.xlsm,.csv">
         <span class="bl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
@@ -896,6 +900,7 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
       <div class="bl-tool">
         <span class="hint" id="crCount">ຍັງບໍ່ມີໄຟລ໌</span>
         <span style="flex:1"></span>
+        <label class="bl-sw"><input type="checkbox" id="crNames"><span class="trk"></span><span>ໃສ່ຊື່ໃນ PDF</span></label>
         <button class="btn ghost bl-rst" id="crReset" disabled title="ລ້າງຂໍ້ມູນທີ່ອັບໂຫຼດ ແລະ ເລີ່ມໃໝ່"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <button class="btn pri" id="crPdf" disabled>ດາວໂຫຼດ PDF</button>
       </div>
@@ -2850,7 +2855,7 @@ blEl('fdQ').addEventListener('input',e=>{FD.q=e.target.value;fdList()});
 $('#kpBox').addEventListener('click',e=>{const r=e.target.closest('[data-fdno]');if(r&&FD.S)fdPop(r.dataset.fdno)});
 if(window.ResizeObserver)new ResizeObserver(()=>fdFit()).observe(blEl('fdPages'));else window.addEventListener('resize',fdFit);
 
-/* ===================== CRB Report (ອ່ານໃນ browser ເທົ່ານັ້ນ · ບໍ່ສະແດງຊື່ລູກຄ້າ) ===================== */
+/* ===================== CRB Report (ອ່ານໃນ browser ເທົ່ານັ້ນ · ຊື່ລູກຄ້າ Top 5 ຢູ່ໜ້າຈໍ, ໃນ PDF ປິດໄວ້ເວັ້ນແຕ່ຜູ້ໃຊ້ເລືອກ) ===================== */
 const CR={S:null,fileName:'',scope:'all'};
 const CR_COLS={gl:['glline'],bol:['bolline'],br:['branch'],no:['contract'],cur:['currency'],type:['assettype'],name:['customer'],bal:['contractbal'],lak:['localcurrencybal'],rate:['intrate'],open:['openingdate'],end:['maturitydate'],cat:['category'],proc:['processingdate'],cid:['customerid'],occ:['occupation']};
 const CR_NEED=['gl','bol','no','cur','type','bal','lak','cid','proc'];
@@ -2922,6 +2927,8 @@ function crCompute(p){
   S.rest=S.dep-S.top;S.restN=Math.max(0,cu.length-2);S.restAvg=S.restN?(S.casa-S.top)/S.restN:0;
   S.conc=top.map((x,i)=>({l:'ລູກຄ້າເກຣດ '+'AB'[i],v:x[1],n:1})).concat([{l:'ລູກຄ້າອື່ນ (ກະແສ/ປະຢັດ)',v:S.casa-S.top,n:S.restN},{l:'ເງິນຝາກມີກຳນົດ',v:S.td,n:new Set(td.map(r=>r.cid)).size}]).filter(x=>x.v>0);
   const topIds=new Set(top.map(x=>x[0]));
+  S.top5=cu.slice(0,5).map(([id,v],i)=>{const x=casa.filter(r=>r.cid===id),nm={};x.forEach(r=>{if(r.name)nm[r.name]=(nm[r.name]||0)+r.lak});
+    return{i:i+1,g:'AB'[i]||'',id,name:(Object.entries(nm).sort((a,b)=>b[1]-a[1])[0]||[''])[0],n:x.length,v,c:crCurs(x).map(c=>({c,bal:crSum(x.filter(r=>r.cur===c),r=>r.bal),v:crSum(x.filter(r=>r.cur===c),L)})).sort((a,b)=>b.v-a.v)}});
   const ccy=a=>{const t=crSum(a,L)||1;return crCurs(a).map(c=>{const x=a.filter(r=>r.cur===c),v=crSum(x,L);return{c,n:x.length,bal:crSum(x,r=>r.bal),v,p:v/t*100}}).sort((x,y)=>y.v-x.v)};
   S.ccy={all:ccy(casa),rest:ccy(casa.filter(r=>!topIds.has(r.cid)))};
   /* ບັນຊີເປີດໃໝ່: ສູງສຸດ 12 ເດືອນ ນັບຮອດເດືອນຂອງລາຍງານ */
@@ -2981,11 +2988,17 @@ function crBlocks(S,pdf){
   B.push(`<div class="cr"><div class="cr-k">`+kp('ເງິນຝາກລວມ',crM(S.dep),`ກະແສ/ປະຢັດ ${crM(S.casa)}<br>ມີກຳນົດ ${crM(S.td)}`)+kp('ເງິນສົດ',crM(S.cash),`ຕູ້ເຊບ ${crM(S.vault)}<br>ATM ${crM(S.atm)}`)+
     kp('ຍອດລະຫວ່າງສາຂາ',crM(S.ibr),'GL 2505 ສຸດທິ')+kp('ລູກຄ້າກະແສ/ປະຢັດ',acInt(S.customers),acInt(S.accounts)+' ບັນຊີ')+
     kp(loss?'ຂາດທຶນ':'ກຳໄລ',crM(Math.abs(S.net)),`ລາຍຮັບ ${crM(S.inc)}<br>ລາຍຈ່າຍ ${crM(S.exp)}`,loss?'bad':'good')+`</div></div>`);
-  const c1=card('ເງິນຝາກຢູ່ກັບໃຜ','ສັດສ່ວນຂອງເງິນຝາກລວມ, ປິດຊື່ລູກຄ້າ',`<div class="cr-s">${S.conc.map((x,i)=>`<i style="flex:${(x.v/S.dep*100).toFixed(2)} 1 0;background:${col[i]}" title="${esc(x.l)}: ${crM(x.v)}ກີບ"></i>`).join('')}</div>`+
+  const c1=card('ເງິນຝາກຢູ່ກັບໃຜ','ສັດສ່ວນຂອງເງິນຝາກລວມ',`<div class="cr-s">${S.conc.map((x,i)=>`<i style="flex:${(x.v/S.dep*100).toFixed(2)} 1 0;background:${col[i]}" title="${esc(x.l)}: ${crM(x.v)}ກີບ"></i>`).join('')}</div>`+
     S.conc.map((x,i)=>`<div class="cr-l"><i style="background:${col[i]}"></i><span>${esc(x.l)}</span><span class="n">${crM(x.v)}</span><b>${crFix(x.v/S.dep*100,1)}%</b></div>`).join(''));
   const seg=pdf||S.topN<2?'':`<div class="seg" role="group" aria-label="ເລືອກລູກຄ້າ"><button type="button" data-crs="all" aria-pressed="${sc==='all'}" class="${sc==='all'?'on':''}">ທັງໝົດ</button><button type="button" data-crs="rest" aria-pressed="${sc==='rest'}" class="${sc==='rest'?'on':''}">ບໍ່ນັບເກຣດ A ແລະ B</button></div>`;
   const c2=card('ກະແສ/ປະຢັດ ແຍກສະກຸນເງິນ','ທຽບເທົ່າກີບ ແລະ ສັດສ່ວນ'+(sc==='rest'?' (ບໍ່ນັບລູກຄ້າເກຣດ A ແລະ B)':''),bars(S.ccy[sc],d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>crFix(d.bal,2)+' '+d.c+', '+d.n+' ບັນຊີ'),seg);
   B.push(`<div class="cr cr-2">${c1}${c2}</div>`);
+  if(S.top5.length){
+    const hide=pdf&&!blEl('crNames').checked;
+    B.push(`<div class="cr">`+card(`ລູກຄ້າຍອດຝາກສູງສຸດ ${S.top5.length} ອັນດັບ`,'ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ, ບໍ່ລວມເງິນຝາກມີກຳນົດ. ສັດສ່ວນທຽບກັບເງິນຝາກລວມ.'+(hide?' ປິດຊື່ລູກຄ້າ.':''),
+      `<div class="cr-w"><table class="cr-t cr-p"><thead><tr><th>ອັນດັບ</th><th class="l">ເກຣດ</th><th class="l">ລູກຄ້າ</th><th>ບັນຊີ</th><th>ຍອດຕາມສະກຸນ</th><th>ລວມທຽບກີບ</th><th>ສັດສ່ວນ</th></tr></thead><tbody>`+
+      S.top5.map(x=>`<tr><td>${x.i}</td><td class="l">${x.g?`<span class="cr-g g${x.g}">${x.g}</span>`:'–'}</td><td class="l nm">${hide?'ລູກຄ້າອັນດັບ '+x.i:`<b>${esc(x.name||'—')}</b><small>ID ${esc(x.id)}</small>`}</td><td>${acInt(x.n)}</td><td>${x.c.map(c=>`<span class="cc">${crFix(c.bal,0)} ${esc(c.c)}</span>`).join('')}</td><td><b>${crM(x.v)}</b></td><td>${crFix(x.v/S.dep*100,1)}%</td></tr>`).join('')+'</tbody></table></div>')+`</div>`);
+  }
   const mx=Math.max(1,...S.months.map(m=>m.n));
   const c3=card('ບັນຊີເປີດໃໝ່ແຕ່ລະເດືອນ, '+esc(S.monthsT),'ນັບສະເພາະບັນຊີກະແສ/ປະຢັດທີ່ຍັງມີຍອດໃນໄຟລ໌',`<div class="cr-m">${S.months.map(m=>`<div title="${m.l} ${m.y}: ${m.n} ບັນຊີ, ຍອດປັດຈຸບັນ ${crM(m.v)}ກີບ"><b>${acInt(m.n)}</b><i style="height:${(m.n/mx*84).toFixed(1)}%"></i></div>`).join('')}</div><div class="cr-ml">${S.months.map(m=>`<span>${m.l}</span>`).join('')}</div>`);
   const c4=card('ລູກຄ້າ ແຍກຕາມຂະໜາດຍອດຝາກ','ຈຳນວນຄົນ, ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ (ກີບ)',bars(S.sizes,d=>d.n,d=>acInt(d.n),()=>'ຄົນ',d=>d.n+' ຄົນ, ຍອດລວມ '+crM(d.v)+'ກີບ'));
@@ -3004,7 +3017,7 @@ function crRender(){
   blEl('crDash').innerHTML=crBlocks(S,false).join('');
 }
 function crClear(){
-  CR.S=null;CR.fileName='';CR.scope='all';blEl('crDash').innerHTML='';
+  CR.S=null;CR.fileName='';CR.scope='all';blEl('crNames').checked=false;blEl('crDash').innerHTML='';
   blEl('crDrop').classList.remove('loaded');rstTxt(['crTitle','crHint']);blEl('crCount').textContent='ຍັງບໍ່ມີໄຟລ໌';
   blEl('crPdf').disabled=blEl('crReset').disabled=true;
 }
