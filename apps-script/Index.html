@@ -703,6 +703,8 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
 .cr-p th.l,.cr-p td.l{text-align:left}.cr-p td{vertical-align:middle}.cr-p .nm b{display:block;font-weight:700}.cr-p .nm small{display:block;color:var(--mute);font:500 11.5px var(--f-num)}
 .cr-p .cc{display:block;font:500 12.5px/1.6 var(--f-num)}
 .cr-g{display:inline-block;min-width:24px;text-align:center;border-radius:6px;font:700 12.5px/1.8 var(--f-num);color:#fff;background:var(--cr1)}.cr-g.gB{background:var(--cr2);color:#3a2500}
+#crBrF[hidden]{display:none}
+.cr-e{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.65}.cr-e p{margin:0 0 10px}
 @media (max-width:1240px){.cr-k{grid-template-columns:repeat(6,minmax(0,1fr))}.cr-k>div{grid-column:span 2}.cr-k>div:nth-child(-n+2){grid-column:span 3}}
 @media (max-width:1180px){.cr-2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-k>div,.cr-k>div:nth-child(-n+2){grid-column:auto}.cr-k>div:first-child{grid-column:1/-1}.cr-k .v{font-size:20px}
@@ -898,6 +900,8 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
         <span class="btn pri sm bl-pill">ເລືອກໄຟລ໌</span>
       </label>
       <div class="bl-tool">
+        <label class="bl-field" id="crBrF" hidden><span class="hint">ສາຂາ</span><select id="crBr" style="width:auto;min-width:210px"></select></label>
+        <input type="file" id="crNat" accept=".xlsx,.xls,.xlsm,.csv" hidden>
         <span class="hint" id="crCount">ຍັງບໍ່ມີໄຟລ໌</span>
         <span style="flex:1"></span>
         <label class="bl-sw"><input type="checkbox" id="crNames"><span class="trk"></span><span>ໃສ່ຊື່ໃນ PDF</span></label>
@@ -2856,8 +2860,12 @@ $('#kpBox').addEventListener('click',e=>{const r=e.target.closest('[data-fdno]')
 if(window.ResizeObserver)new ResizeObserver(()=>fdFit()).observe(blEl('fdPages'));else window.addEventListener('resize',fdFit);
 
 /* ===================== CRB Report (ອ່ານໃນ browser ເທົ່ານັ້ນ · ຊື່ລູກຄ້າ Top 5 ຢູ່ໜ້າຈໍ, ໃນ PDF ປິດໄວ້ເວັ້ນແຕ່ຜູ້ໃຊ້ເລືອກ) ===================== */
-const CR={S:null,fileName:'',scope:'all'};
-const CR_COLS={gl:['glline'],bol:['bolline'],br:['branch'],no:['contract'],cur:['currency'],type:['assettype'],name:['customer'],bal:['contractbal'],lak:['localcurrencybal'],rate:['intrate'],open:['openingdate'],end:['maturitydate'],cat:['category'],proc:['processingdate'],cid:['customerid'],occ:['occupation']};
+const CR={S:null,p:null,br:'',nat:null,natFile:'',fileName:'',scope:'all'},CR_HOME='LA0010406';
+const CR_COLS={gl:['glline'],bol:['bolline'],br:['branch'],no:['contract'],cur:['currency'],type:['assettype'],name:['customer'],bal:['contractbal'],lak:['localcurrencybal'],rate:['intrate'],open:['openingdate'],end:['maturitydate'],cat:['category'],proc:['processingdate'],cid:['customerid'],occ:['occupation'],nat:['nationality']};
+const CR_NAT={LA:'ລາວ',TH:'ໄທ',CN:'ຈີນ',VN:'ຫວຽດນາມ',KH:'ກຳປູເຈຍ',MM:'ມຽນມາ',KR:'ເກົາຫຼີໃຕ້',JP:'ຍີ່ປຸ່ນ',MY:'ມາເລເຊຍ',SG:'ສິງກະໂປ',HK:'ຮົງກົງ',TW:'ໄຕ້ຫວັນ',IN:'ອິນເດຍ',ID:'ອິນໂດເນເຊຍ',PH:'ຟີລິບປິນ',US:'ອາເມລິກາ',GB:'ອັງກິດ',FR:'ຝຣັ່ງ',DE:'ເຢຍລະມັນ',AU:'ອົດສະຕາລີ',RU:'ຣັດເຊຍ'};
+const CR_NATW={LAO:'LA',LAOS:'LA',LAOTIAN:'LA',THAI:'TH',THAILAND:'TH',CHINESE:'CN',CHINA:'CN',VIETNAMESE:'VN',VIETNAM:'VN',KOREAN:'KR',JAPANESE:'JP','ລາວ':'LA','ໄທ':'TH','ຈີນ':'CN'};
+const crId=v=>String(v==null?'':v).replace(/\D/g,'').replace(/^0+/,'');
+const crNatKey=v=>{const t=String(v==null?'':v).trim().toUpperCase();return CR_NATW[t]||t};
 const CR_NEED=['gl','bol','no','cur','type','bal','lak','cid','proc'];
 const CR_CUR=['LAK','THB','USD','CNY','EUR'];
 const CR_MON=['ມ.ກ.','ກ.ພ.','ມ.ນ.','ມ.ສ.','ພ.ພ.','ມິ.ຖ.','ກ.ລ.','ສ.ຫ.','ກ.ຍ.','ຕ.ລ.','ພ.ຈ.','ທ.ວ.'];
@@ -2887,19 +2895,25 @@ function crParse(aoa){
     const bal=blParseNum(a[ix.bal]),lak=blParseNum(a[ix.lak]);
     if(!Number.isFinite(lak)){bad++;continue}
     rows.push({gl:gl.padStart(4,'0'),bol:s(a,'bol'),br:s(a,'br'),no:s(a,'no'),cur:s(a,'cur').toUpperCase(),type:s(a,'type').toUpperCase(),name:s(a,'name'),
-      bal:Number.isFinite(bal)?bal:0,lak,rate:ix.rate<0?NaN:blParseNum(a[ix.rate]),open:fdDate(s(a,'open')),end:fdDate(s(a,'end')),cat:s(a,'cat'),proc:fdDate(s(a,'proc')),cid:s(a,'cid'),occ:s(a,'occ')});
+      bal:Number.isFinite(bal)?bal:0,lak,rate:ix.rate<0?NaN:blParseNum(a[ix.rate]),open:fdDate(s(a,'open')),end:fdDate(s(a,'end')),cat:s(a,'cat'),proc:fdDate(s(a,'proc')),cid:s(a,'cid'),occ:s(a,'occ'),nat:s(a,'nat')});
   }
   if(!rows.length)return{err:'ໄຟລ໌ບໍ່ມີແຖວຂໍ້ມູນ.'};
-  return{rows,head,bad,hasOcc:ix.occ>=0};
+  const brs={};rows.forEach(r=>{brs[r.br]=(brs[r.br]||0)+1});
+  /* ກວດທຽບກັບຍອດຫົວໄຟລ໌ ໂດຍໃຊ້ທຸກສາຂາໃນໄຟລ໌ */
+  const sum={};rows.forEach(r=>{sum[r.cur]=(sum[r.cur]||0)+r.lak});
+  return{rows,bad,hasOcc:ix.occ>=0,brs,headN:Object.keys(head).length,headBad:Object.keys(head).filter(c=>Math.abs((sum[c]||0)-head[c])>1)};
 }
-function crCompute(p){
+function crCompute(all,br){
+  const p=br?{...all,rows:all.rows.filter(r=>r.br===br)}:all;
   const S={n:p.rows.length,bad:p.bad},casa=[],td=[],intr=[],loan=[],cash=[],ibr=[],asset=[],liab=[],exp=[],inc=[],eq=[];
   /* ກຳໄລ/ຂາດທຶນອັດຕາແລກປ່ຽນ: T24 ສະແດງຊຸດດຽວກັນທັງ GL 4304 (ລາຍຈ່າຍ) ແລະ 5180 (ລາຍຮັບ) — ນັບເທື່ອດຽວ */
-  const sig=g=>p.rows.filter(r=>r.gl===g).map(r=>[r.no,r.cur,r.bal.toFixed(2),r.lak.toFixed(2)].join('|')).sort().join(';');
-  const a4=sig('4304'),dup=a4!==''&&a4===sig('5180');
-  S.dup=dup?crSum(p.rows.filter(r=>r.gl==='5180'),r=>r.lak):0;S.hasDup=dup;
+  const key=r=>[r.no,r.cur,r.bal.toFixed(2),r.lak.toFixed(2)].join('|'),g4=p.rows.filter(r=>r.gl==='4304'),m5={},hit=[];
+  p.rows.forEach(r=>{if(r.gl==='5180')(m5[key(r)]||(m5[key(r)]=[])).push(r)});
+  const dup=g4.length>0&&g4.every(r=>{const x=(m5[key(r)]||[]).pop();if(x)hit.push(x);return!!x});
+  S.dup=dup?crSum(g4,r=>r.lak):0;S.hasDup=dup;
+  const skip=new Set(!dup?[]:S.dup>=0?g4:hit);
   p.rows.forEach(r=>{
-    if(dup&&r.gl===(S.dup>=0?'4304':'5180'))return;
+    if(skip.has(r))return;
     if(r.cid){
       if(/^\d+$/.test(r.type))intr.push(r);
       else if(/^LD\d/i.test(r.no))(r.lak>=0?td:loan).push(r);
@@ -2913,7 +2927,7 @@ function crCompute(p){
     else if(b==='1')asset.push(r);else liab.push(r);
   });
   const L=r=>r.lak,isAtm=r=>r.gl==='0010'||/\bATM\b/i.test(r.name),vault=cash.filter(r=>!isAtm(r));
-  S.date=Math.max(...p.rows.map(r=>r.proc||0))||null;
+  S.date=p.rows.reduce((m,r)=>Math.max(m,r.proc||0),0)||null;
   S.branch=[...new Set(p.rows.map(r=>r.br).filter(Boolean))].join(', ');
   S.casa=crSum(casa,L);S.td=crSum(td,L);S.dep=S.casa+S.td;S.accounts=casa.length;
   S.vault=-crSum(vault,L);S.atm=-crSum(cash.filter(isAtm),L);S.cash=S.vault+S.atm;
@@ -2934,7 +2948,7 @@ function crCompute(p){
   /* ບັນຊີເປີດໃໝ່: ສູງສຸດ 12 ເດືອນ ນັບຮອດເດືອນຂອງລາຍງານ */
   const ym=ms=>{const d=new Date(ms);return d.getUTCFullYear()*12+d.getUTCMonth()},op=casa.filter(r=>r.open!=null);
   S.months=[];
-  if(op.length&&S.date){const last=ym(S.date),first=Math.max(last-11,Math.min(...op.map(r=>ym(r.open))));
+  if(op.length&&S.date){const last=ym(S.date),first=Math.max(last-11,op.reduce((m,r)=>Math.min(m,ym(r.open)),Infinity));
     for(let m=first;m<=last;m++){const x=op.filter(r=>ym(r.open)===m);S.months.push({y:Math.floor(m/12),l:CR_MON[m%12],n:x.length,v:crSum(x,L)})}}
   S.monthsT=!S.months.length?'':S.months[0].y===S.months[S.months.length-1].y?String(S.months[0].y):S.months[0].l+' '+S.months[0].y+' – '+S.months[S.months.length-1].l+' '+S.months[S.months.length-1].y;
   S.sizes=[['ຕ່ຳກວ່າ 1 ແສນ',0,1e5],['1 ແສນ – 1 ລ້ານ',1e5,1e6],['1 – 10 ລ້ານ',1e6,1e7],['10 – 100 ລ້ານ',1e7,1e8],['100 ລ້ານຂຶ້ນໄປ',1e8,Infinity]].map(([l,a,b])=>{const x=cu.filter(c=>c[1]>=a&&c[1]<b);return{l,n:x.length,v:x.reduce((s,c)=>s+c[1],0)}});
@@ -2942,7 +2956,7 @@ function crCompute(p){
   const g={};td.forEach(r=>{let m=999,l='ບໍ່ລະບຸ';
     if(r.open!=null&&r.end!=null){const a=new Date(r.open),b=new Date(r.end),dd=Math.round((r.end-r.open)/864e5);m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth()+(b.getUTCDate()-a.getUTCDate()>15?1:b.getUTCDate()-a.getUTCDate()<-15?-1:0);
       if(dd<28){m=dd/31;l=dd+' ວັນ'}else l=m+' ເດືອນ'}
-    const k=l+' '+r.cur,x=g[k]||(g[k]={k,m,c:r.cur,n:0,bal:0,ra:0,end:null});x.n++;x.bal+=r.bal;x.ra+=r.bal*(r.rate||0);if(r.end!=null&&(x.end==null||r.end<x.end))x.end=r.end});
+    const k=l+' '+r.cur,x=g[k]||(g[k]={k,m,c:r.cur,n:0,bal:0,v:0,ra:0,end:null});x.n++;x.v+=r.lak;x.bal+=r.bal;x.ra+=r.bal*(r.rate||0);if(r.end!=null&&(x.end==null||r.end<x.end))x.end=r.end});
   S.tds=Object.values(g).sort((a,b)=>a.m-b.m||CR_CUR.indexOf(a.c)-CR_CUR.indexOf(b.c));
   /* ລາຍຈ່າຍ: ດອກເບ້ຍເງິນຝາກ (BOL 4102), ບໍລິຫານ (BOL 44) 8 GL ໃຫຍ່ສຸດ, ອື່ນໆຕາມ GL */
   const E={},adm={};exp.forEach(r=>{const v=-r.lak;
@@ -2952,6 +2966,7 @@ function crCompute(p){
   const al=Object.entries(adm).sort((a,b)=>b[1]-a[1]);al.slice(0,8).forEach(x=>{E[x[0]]=x[1]});
   if(al.length>8)E['ບໍລິຫານອື່ນ ('+(al.length-8)+' GL)']=al.slice(8).reduce((s,x)=>s+x[1],0);
   S.exps=Object.entries(E).map(([l,v])=>({l,v,p:S.exp?v/S.exp*100:0})).filter(x=>Math.abs(x.v)>=1).sort((a,b)=>b.v-a.v);
+  if(S.exps.length>15){const o=S.exps.splice(14);S.exps.push({l:'ລາຍຈ່າຍອື່ນ ('+o.length+' ລາຍການ)',v:crSum(o,x=>x.v),p:crSum(o,x=>x.p)})}
   const A=[['ເງິນສົດໃນຕູ້ເຊບ',S.vault],['ເງິນສົດໃນ ATM',S.atm],['ເງິນກູ້ ແລະ ເບີກເກີນບັນຊີ',S.loan],['ດອກເບ້ຍຄ້າງຮັບ',iRec],['ຍອດລະຫວ່າງສາຂາ (GL 2505)',S.ibr>=0?S.ibr:0],['ຊັບສິນອື່ນ (ຈ່າຍລ່ວງໜ້າ)',S.other]];
   const B=[['ເງິນຝາກກະແສ/ປະຢັດ',S.casa],['ເງິນຝາກມີກຳນົດ',S.td],['ດອກເບ້ຍຄ້າງຈ່າຍ',iPay],['ຍອດລະຫວ່າງສາຂາ (GL 2505)',S.ibr<0?-S.ibr:0],['ໜີ້ສິນອື່ນ (ຄ້າງຈ່າຍ)',crSum(liab,L)],['ທຶນ',crSum(eq,L)]];
   const nz=a=>a.filter(x=>Math.abs(x[1])>=1),tt=a=>a.reduce((s,x)=>s+x[1],0);
@@ -2959,8 +2974,15 @@ function crCompute(p){
   S.bs=[...nz(A),['ລວມຊັບສິນ',S.assets,'tot'],...nz(B),['ລວມໜີ້ສິນ',S.liabs,'tot'],[S.net<0?'ຂາດທຶນ':'ກຳໄລ',S.net,S.net<0?'tot neg':'tot']];
   /* ກວດທຽບ */
   S.diff=crSum(p.rows,L);S.gap=S.assets-S.liabs-S.net;
-  S.headBad=Object.keys(p.head).filter(c=>Math.abs(crSum(p.rows.filter(r=>r.cur===c),L)-p.head[c])>1);S.headN=Object.keys(p.head).length;
+  S.headBad=p.headBad;S.headN=p.headN;
   const cr=casa.concat(td);S.occN=p.hasOcc?cr.filter(r=>!r.occ).length:cr.length;S.occAll=cr.length;
+  /* ຈຳນວນບັນຊີລູກຄ້າ ແຍກຕາມສະກຸນ */
+  S.acc=crCurs(cr).map(c=>{const a=casa.filter(r=>r.cur===c),b=td.filter(r=>r.cur===c);return{c,a:a.length,b:b.length,n:a.length+b.length,k:new Set(a.concat(b).map(r=>r.cid)).size}});
+  S.accN=cr.length;S.accK=new Set(cr.map(r=>r.cid)).size;
+  /* ສັນຊາດ: ຈາກຄໍລຳ NATIONALITY ໃນໄຟລ໌ ຫຼື ໄຟລ໌ສັນຊາດທີ່ຈັບຄູ່ດ້ວຍ Customer ID (ບໍ່ເດົາຈາກຊື່) */
+  const pn={};let got=0;cr.forEach(r=>{const x=pn[r.cid]||(pn[r.cid]={n:0,nat:''});x.n++;const v=crNatKey(r.nat||(CR.nat&&CR.nat[crId(r.cid)]));if(v&&!x.nat){x.nat=v;got++}});
+  const ng={};Object.values(pn).forEach(x=>{const g=ng[x.nat]||(ng[x.nat]={k:x.nat,n:0,a:0});g.n++;g.a+=x.n});
+  S.nat=got?Object.values(ng).map(g=>({...g,l:g.k?(CR_NAT[g.k]?CR_NAT[g.k]+' ('+g.k+')':g.k):'ບໍ່ມີຂໍ້ມູນ',p:g.n/S.accK*100})).sort((a,b)=>(!a.k)-(!b.k)||b.n-a.n):null;S.natGot=got;
   return S;
 }
 function crWatch(S){
@@ -2969,7 +2991,7 @@ function crWatch(S){
   S.cur.forEach(x=>{if(x.c!=='LAK'&&x.dl>=1e8&&x.v<x.d*.1)w.push(`ລູກຄ້າຝາກ ${crFix(x.d,0)} ${esc(x.c)} ແຕ່ໃນຕູ້ເຊບມີ ${crFix(x.v,0)} ${esc(x.c)}. ການຖອນກ້ອນໃຫຍ່ຕ້ອງກຽມເງິນລ່ວງໜ້າ.`)});
   if(S.hasDup&&Math.abs(S.dup)>=1)w.push(`ລາຍການຊຸດດຽວກັນ ${crFix(S.dup,2)} ກີບ ສະແດງທັງໃນ GL 4304 ແລະ 5180 (ຍອດລວມທັງໄຟລ໌ຕ່າງຈາກສູນ ${crFix(S.diff,2)} ກີບ), ຄວນຖາມຝ່າຍບັນຊີ. ໜ້ານີ້ນັບເທື່ອດຽວ.`);
   if(Math.abs(S.gap)>1)w.push(`ຊັບສິນ, ໜີ້ສິນ ແລະ ຜົນດຳເນີນງານ ຕ່າງກັນ ${crFix(S.gap,2)} ກີບ. ກະລຸນາກວດໄຟລ໌ຕົ້ນສະບັບ.`);
-  if(S.headBad.length)w.push(`ຍອດລວມ ${esc(S.headBad.join(', '))} ບໍ່ກົງກັບຍອດຢູ່ຫົວໄຟລ໌.`);
+  if(S.headBad.length)w.push(`ຍອດລວມ ${esc(S.headBad.join(', '))} ຂອງທັງໄຟລ໌ ບໍ່ກົງກັບຍອດຢູ່ຫົວໄຟລ໌.`);
   if(S.bad)w.push(`ມີ ${acInt(S.bad)} ແຖວ ທີ່ອ່ານຍອດເງິນບໍ່ໄດ້ ແລະ ບໍ່ໄດ້ນັບລວມ.`);
   if(S.occAll&&S.occN===S.occAll)w.push('ຊ່ອງອາຊີບ (OCCUPATION) ຂອງລູກຄ້າ ຫວ່າງທຸກແຖວ.');
   else if(S.occN)w.push(`ຊ່ອງອາຊີບ (OCCUPATION) ຫວ່າງ ${acInt(S.occN)} ຈາກ ${acInt(S.occAll)} ບັນຊີ.`);
@@ -2993,6 +3015,16 @@ function crBlocks(S,pdf){
   const seg=pdf||S.topN<2?'':`<div class="seg" role="group" aria-label="ເລືອກລູກຄ້າ"><button type="button" data-crs="all" aria-pressed="${sc==='all'}" class="${sc==='all'?'on':''}">ທັງໝົດ</button><button type="button" data-crs="rest" aria-pressed="${sc==='rest'}" class="${sc==='rest'?'on':''}">ບໍ່ນັບເກຣດ A ແລະ B</button></div>`;
   const c2=card('ກະແສ/ປະຢັດ ແຍກສະກຸນເງິນ','ທຽບເທົ່າກີບ ແລະ ສັດສ່ວນ'+(sc==='rest'?' (ບໍ່ນັບລູກຄ້າເກຣດ A ແລະ B)':''),bars(S.ccy[sc],d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>crFix(d.bal,2)+' '+d.c+', '+d.n+' ບັນຊີ'),seg);
   B.push(`<div class="cr cr-2">${c1}${c2}</div>`);
+  if(S.accN){
+    const ac=card('ຈຳນວນບັນຊີລູກຄ້າ ແຍກຕາມສະກຸນເງິນ','ນັບສະເພາະບັນຊີທີ່ຍັງມີຍອດໃນ CRB. ລູກຄ້າ 1 ຄົນອາດມີຫຼາຍສະກຸນ.',tbl(['ສະກຸນ','ກະແສ/ປະຢັດ','ມີກຳນົດ','ລວມບັນຊີ','ສັດສ່ວນ','ລູກຄ້າ'],
+      S.acc.map(x=>tr([esc(x.c),acInt(x.a),acInt(x.b),'<b>'+acInt(x.n)+'</b>',crFix(x.n/S.accN*100,1)+'%',acInt(x.k)])).concat(tr(['ລວມ',acInt(crSum(S.acc,x=>x.a)),acInt(crSum(S.acc,x=>x.b)),acInt(S.accN),'100%',acInt(S.accK)+' *'],'tot')))+'<p class="s" style="margin:6px 0 0">* ລູກຄ້າບໍ່ນັບຊ້ຳ</p>');
+    const nb='<button type="button" class="btn ghost sm" data-crnat>'+(S.nat?'ປ່ຽນໄຟລ໌ສັນຊາດ':'ເລືອກໄຟລ໌ສັນຊາດ')+'</button>';
+    let nt='';
+    if(S.nat){const m=S.nat.filter(x=>x.k),top=m.slice(0,8),o=m.slice(8),a=top.concat(o.length?[{l:'ສັນຊາດອື່ນ ('+o.length+')',n:crSum(o,x=>x.n),a:crSum(o,x=>x.a),p:crSum(o,x=>x.p)}]:[],S.nat.filter(x=>!x.k));
+      nt=card('ສັນຊາດຂອງລູກຄ້າ',acInt(m.length)+' ສັນຊາດ, ມີຂໍ້ມູນ '+acInt(S.natGot)+' ຈາກ '+acInt(S.accK)+' ຄົນ',bars(a,d=>d.n,d=>acInt(d.n)+' ຄົນ',d=>crFix(d.p,1)+'%',d=>d.l+': '+d.n+' ຄົນ, '+d.a+' ບັນຊີ'),pdf||!CR.nat?'':nb)}
+    else if(!pdf)nt=card('ສັນຊາດຂອງລູກຄ້າ','ຈຳນວນລູກຄ້າແຍກຕາມສັນຊາດ','<div class="cr-e"><p>ໄຟລ໌ CRB ບໍ່ມີຄໍລຳສັນຊາດ. ໃຫ້ເພີ່ມໄຟລ໌ລູກຄ້າຈາກ T24 ທີ່ມີຄໍລຳ <b>CUSTOMER ID</b> ແລະ <b>NATIONALITY</b> (.xlsx ຫຼື .csv), ລະບົບຈະຈັບຄູ່ໃຫ້ເອງ.</p>'+nb+'</div>');
+    B.push(nt?`<div class="cr cr-2">${ac}${nt}</div>`:`<div class="cr">${ac}</div>`);
+  }
   if(S.top5.length){
     const hide=pdf&&!blEl('crNames').checked;
     B.push(`<div class="cr">`+card(`ລູກຄ້າຍອດຝາກສູງສຸດ ${S.top5.length} ອັນດັບ`,'ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ, ບໍ່ລວມເງິນຝາກມີກຳນົດ. ສັດສ່ວນທຽບກັບເງິນຝາກລວມ.'+(hide?' ປິດຊື່ລູກຄ້າ.':''),
@@ -3004,7 +3036,8 @@ function crBlocks(S,pdf){
   const c4=card('ລູກຄ້າ ແຍກຕາມຂະໜາດຍອດຝາກ','ຈຳນວນຄົນ, ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ (ກີບ)',bars(S.sizes,d=>d.n,d=>acInt(d.n),()=>'ຄົນ',d=>d.n+' ຄົນ, ຍອດລວມ '+crM(d.v)+'ກີບ'));
   B.push(`<div class="cr cr-2">${c3}${c4}</div>`);
   const c5=card('ເງິນສົດໃນຕູ້ເຊບ ທຽບກັບເງິນຝາກ','ຍອດຕາມສະກຸນເດີມ, ເງິນຝາກນັບສະເພາະກະແສ/ປະຢັດ',tbl(['ສະກຸນ','ໃນຕູ້ເຊບ','ລູກຄ້າຝາກ','ໃນຕູ້ (ທຽບກີບ)'],S.cur.map(x=>tr([esc(x.c),crFix(x.v,0),crFix(x.d,0),crM(x.vl)]))));
-  const c6=card('ເງິນຝາກມີກຳນົດ','ດອກເບ້ຍສະເລ່ຍ % ຕໍ່ປີ, ວັນຄົບກຳນົດແມ່ນສັນຍາທຳອິດຂອງກຸ່ມ',S.tds.length?tbl(['ໄລຍະ','ສັນຍາ','ຍອດເງິນ','ດອກເບ້ຍ','ຄົບກຳນົດ'],S.tds.map(x=>tr([esc(x.k),acInt(x.n),crFix(x.bal,0),crFix(x.bal?x.ra/x.bal:0,2)+'%',fdD(x.end)]))):'<p class="s">ບໍ່ມີເງິນຝາກມີກຳນົດໃນໄຟລ໌ນີ້</p>');
+  const big=S.tds.length>15?new Set(S.tds.slice().sort((a,b)=>b.v-a.v).slice(0,15)):null;
+  const c6=card('ເງິນຝາກມີກຳນົດ','ດອກເບ້ຍສະເລ່ຍ % ຕໍ່ປີ, ວັນຄົບກຳນົດແມ່ນສັນຍາທຳອິດຂອງກຸ່ມ'+(big?'. ສະແດງ 15 ກຸ່ມຍອດສູງສຸດ ຈາກ '+S.tds.length+' ກຸ່ມ':''),S.tds.length?tbl(['ໄລຍະ','ສັນຍາ','ຍອດເງິນ','ດອກເບ້ຍ','ຄົບກຳນົດ'],S.tds.filter(x=>!big||big.has(x)).map(x=>tr([esc(x.k),acInt(x.n),crFix(x.bal,0),crFix(x.bal?x.ra/x.bal:0,2)+'%',fdD(x.end)]))):'<p class="s">ບໍ່ມີເງິນຝາກມີກຳນົດໃນໄຟລ໌ນີ້</p>');
   B.push(`<div class="cr cr-2">${c5}${c6}</div>`);
   const c7=card('ລາຍຈ່າຍໄປໃສແດ່','ກີບ ແລະ ສັດສ່ວນ. ໄຟລ໌ມີແຕ່ລະຫັດ GL ບໍ່ມີຊື່ບັນຊີ.',bars(S.exps,d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>d.l+': '+crFix(d.v,2)+' ກີບ'));
   const c8=card('ໃບສະຫຼຸບຊັບສິນ-ໜີ້ສິນ','ກີບ',tbl(['ລາຍການ','ຍອດ'],S.bs.map(x=>tr([esc(x[0]),crFix(x[1],0)],x[2]))));
@@ -3017,9 +3050,36 @@ function crRender(){
   blEl('crDash').innerHTML=crBlocks(S,false).join('');
 }
 function crClear(){
-  CR.S=null;CR.fileName='';CR.scope='all';blEl('crNames').checked=false;blEl('crDash').innerHTML='';
+  CR.S=null;CR.p=null;CR.br='';blEl('crBrF').hidden=true;CR.fileName='';CR.scope='all';blEl('crNames').checked=false;blEl('crDash').innerHTML='';
   blEl('crDrop').classList.remove('loaded');rstTxt(['crTitle','crHint']);blEl('crCount').textContent='ຍັງບໍ່ມີໄຟລ໌';
   blEl('crPdf').disabled=blEl('crReset').disabled=true;
+}
+function crApply(){
+  const p=CR.p;if(!p)return;const S=crCompute(p,CR.br);CR.S=S;
+  blEl('crCount').textContent='ຂໍ້ມູນທ້າຍວັນ '+fdD(S.date)+' · '+(CR.br?'ສາຂາ '+CR.br:Object.keys(p.brs).length+' ສາຂາລວມກັນ')+' · '+acInt(S.n)+' ແຖວ';
+  crRender();
+  const ok=!S.headBad.length&&Math.abs(S.gap)<=1&&!S.bad;
+  crMsg(ok?'ok':'warn',ok?'ສ້າງ dashboard ແລ້ວ — ຊັບສິນ, ໜີ້ສິນ ແລະ ຜົນດຳເນີນງານ ດຸ່ນດ່ຽງກັນ'+(S.headN?' ແລະ ຍອດກົງກັບຫົວໄຟລ໌.':'.'):'ສ້າງ dashboard ແລ້ວ — ມີຍອດທີ່ບໍ່ກົງກັນ, ເບິ່ງ "ຈຸດທີ່ຄວນເບິ່ງ" ຢູ່ລຸ່ມສຸດ.');
+}
+/* ໄຟລ໌ສັນຊາດ: ເອົາສະເພາະ Customer ID ແລະ Nationality, ເກັບໃນໜ່ວຍຄວາມຈຳຈົນກວ່າຈະ Reset ຫຼື ປິດໜ້າ */
+async function crNatLoad(file){
+  if(!file||!CR.p)return;
+  try{
+    loading(true,'ກຳລັງອ່ານໄຟລ໌ສັນຊາດ...');await sleep(30);
+    if(!await blWaitLib())throw new Error('ໂຫຼດໄລບຣາຣີອ່ານ Excel ບໍ່ໄດ້');
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),IDS=['customerid','custid','customerno','customercode','cif','customer'],NS=['nationality','customernationality','nation'];
+    let map=null;
+    for(const sn of wb.SheetNames){
+      const a=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null});
+      for(let r=0;r<Math.min(a.length,40)&&!map;r++){const h=(a[r]||[]).map(blNorm),n=h.findIndex((x,k)=>NS.includes(x)||String(a[r][k]||'').trim()==='ສັນຊາດ'),i=IDS.map(k=>h.indexOf(k)).find(k=>k>=0);
+        if(n>=0&&i!=null){map={};for(let q=r+1;q<a.length;q++){const id=crId((a[q]||[])[i]),v=String((a[q]||[])[n]==null?'':a[q][n]).trim();if(id&&v)map[id]=v}}}
+      if(map)break;
+    }
+    if(!map)return toast('ບໍ່ພົບຄໍລຳ CUSTOMER ID ແລະ NATIONALITY ໃນໄຟລ໌ນີ້',1);
+    CR.nat=map;CR.natFile=file.name;crApply();
+    if(!CR.S.natGot){CR.nat=null;CR.natFile='';crApply();return toast('Customer ID ໃນໄຟລ໌ນີ້ ບໍ່ກົງກັບລູກຄ້າໃນ CRB',1)}
+    toast('ຈັບຄູ່ສັນຊາດໄດ້ '+acInt(CR.S.natGot)+' ຈາກ '+acInt(CR.S.accK)+' ຄົນ');
+  }catch(e){toast('ອ່ານໄຟລ໌ສັນຊາດບໍ່ໄດ້: '+e.message,1)}finally{loading(false)}
 }
 async function crLoad(file){
   if(!file)return;crMsg('','');
@@ -3030,29 +3090,32 @@ async function crLoad(file){
     let p=null;
     for(const sn of wb.SheetNames){const x=crParse(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null}));if(!p||!x.err)p=x;if(!x.err)break}
     if(!p||p.err){crClear();return crMsg('err',esc(p?p.err:'ໄຟລ໌ວ່າງ.'))}
-    const S=crCompute(p);CR.S=S;CR.fileName=file.name;CR.scope='all';
+    const bs=Object.keys(p.brs).sort();CR.p=p;CR.fileName=file.name;CR.scope='all';CR.br=bs.length>1?(bs.includes(CR_HOME)?CR_HOME:bs[0]):bs[0]||'';
+    blEl('crBrF').hidden=bs.length<2;
+    blEl('crBr').innerHTML=bs.map(b=>`<option value="${esc(b)}">${b===CR_HOME?'ເມືອງຄອບ · ':''}${esc(b)}</option>`).join('')+'<option value="">ທຸກສາຂາລວມກັນ</option>';blEl('crBr').value=CR.br;
     blEl('crDrop').classList.add('loaded');blEl('crTitle').textContent=file.name;
-    blEl('crHint').textContent=acInt(S.n)+' ແຖວ · ຂໍ້ມູນວັນທີ '+fdD(S.date)+' · ກົດເພື່ອປ່ຽນໄຟລ໌';
-    blEl('crCount').textContent='ຂໍ້ມູນທ້າຍວັນ '+fdD(S.date)+(S.branch?' · ສາຂາ '+S.branch:'');
+    blEl('crHint').textContent=acInt(p.rows.length)+' ແຖວ · '+bs.length+' ສາຂາ · ກົດເພື່ອປ່ຽນໄຟລ໌';
     blEl('crPdf').disabled=blEl('crReset').disabled=false;
-    crRender();acLoadPdfLib();
-    const ok=!S.headBad.length&&Math.abs(S.gap)<=1&&!S.bad;
-    crMsg(ok?'ok':'warn',ok?'ສ້າງ dashboard ແລ້ວ — ຊັບສິນ, ໜີ້ສິນ ແລະ ຜົນດຳເນີນງານ ດຸ່ນດ່ຽງກັນ'+(S.headN?' ແລະ ຍອດກົງກັບຫົວໄຟລ໌.':'.'):'ສ້າງ dashboard ແລ້ວ — ມີຍອດທີ່ບໍ່ກົງກັນ, ເບິ່ງ "ຈຸດທີ່ຄວນເບິ່ງ" ຢູ່ລຸ່ມສຸດ.');
+    crApply();acLoadPdfLib();
   }catch(e){crClear();crMsg('err','ອ່ານໄຟລ໌ບໍ່ໄດ້: '+esc(e.message))}finally{loading(false)}
 }
 async function crPdf(){
   const S=CR.S;if(!S)return;
-  const meta=`ຂໍ້ມູນທ້າຍວັນ ${fdD(S.date)}<br>${S.branch?'ສາຂາ '+esc(S.branch)+'<br>':''}ສ້າງເມື່ອ ${pgNow()}<br>1 ຕື້ = 1,000 ລ້ານ`;
+  const meta=`ຂໍ້ມູນທ້າຍວັນ ${fdD(S.date)}<br>ສາຂາ ${esc(CR.br||'ທັງໝົດໃນໄຟລ໌')}<br>ສ້າງເມື່ອ ${pgNow()}<br>1 ຕື້ = 1,000 ລ້ານ`;
   const d=S.date?new Date(S.date).toISOString().slice(0,10).replace(/-/g,''):'report';
-  await pgExport([pgHead('CRB Report',meta),...crBlocks(S,true)],'CRB Report · '+fdD(S.date),'MKX_CRB_Report_'+d+'.pdf','CRB Report '+fdD(S.date),blEl('crPdf'),m=>crMsg('err',esc(m)));
+  /* ຫົວລາຍງານໃຊ້ຊື່ໜ່ວຍເມືອງຄອບ ສະເພາະເມື່ອເລືອກສາຂາເມືອງຄອບ */
+  let head=pgHead('CRB Report',meta);if(CR.br!==CR_HOME)head=head.replace(/(<div class="ac-unit">)[^<]*/,(m,a)=>a+(CR.br?'ສາຂາ '+esc(CR.br):'ທຸກສາຂາໃນໄຟລ໌'));
+  await pgExport([head,...crBlocks(S,true)],'CRB Report · '+fdD(S.date),(CR.br===CR_HOME?'MKX':CR.br||'ALL')+'_CRB_Report_'+d+'.pdf','CRB Report '+fdD(S.date),blEl('crPdf'),m=>crMsg('err',esc(m)));
 }
 blEl('crFile').addEventListener('change',e=>{crLoad(e.target.files[0]);e.target.value=''});
 ['dragenter','dragover'].forEach(ev=>blEl('crDrop').addEventListener(ev,e=>{e.preventDefault();blEl('crDrop').classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>blEl('crDrop').addEventListener(ev,e=>{e.preventDefault();blEl('crDrop').classList.remove('over')}));
 blEl('crDrop').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)crLoad(f)});
 blEl('crPdf').addEventListener('click',crPdf);
-blEl('crReset').addEventListener('click',()=>{crClear();crMsg('','');toast('ລ້າງຂໍ້ມູນແລ້ວ — ອັບໂຫຼດໄຟລ໌ໃໝ່ໄດ້ເລີຍ')});
-blEl('crDash').addEventListener('click',e=>{const b=e.target.closest('[data-crs]');if(!b)return;CR.scope=b.dataset.crs;crRender();const n=blEl('crDash').querySelector(`[data-crs="${CR.scope}"]`);if(n)n.focus()});
+blEl('crBr').addEventListener('change',e=>{CR.br=e.target.value;CR.scope='all';crApply()});
+blEl('crNat').addEventListener('change',e=>{crNatLoad(e.target.files[0]);e.target.value=''});
+blEl('crReset').addEventListener('click',()=>{CR.nat=null;CR.natFile='';crClear();crMsg('','');toast('ລ້າງຂໍ້ມູນແລ້ວ — ອັບໂຫຼດໄຟລ໌ໃໝ່ໄດ້ເລີຍ')});
+blEl('crDash').addEventListener('click',e=>{if(e.target.closest('[data-crnat]'))return blEl('crNat').click();const b=e.target.closest('[data-crs]');if(!b)return;CR.scope=b.dataset.crs;crRender();const n=blEl('crDash').querySelector(`[data-crs="${CR.scope}"]`);if(n)n.focus()});
 
 /* ---------- ປຸ່ມ Reset ຂອງເຄື່ອງມື (ຈັດອັນດັບ / ສະຫຼຸບບັນຊີ / ເງິນຝາກປະຈຳ) ---------- */
 const RST_TXT={};['blTitle','blHint','blPill','acTitle','acHint','fdTitle','fdHint','crTitle','crHint'].forEach(id=>{RST_TXT[id]=blEl(id).textContent});
