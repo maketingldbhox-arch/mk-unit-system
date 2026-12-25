@@ -669,6 +669,57 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
   body.fd-printing .ac-fr:last-child{break-after:auto;page-break-after:auto}
   body.fd-printing .ac-pg{transform:none;box-shadow:none}
 }
+/* ---------- CRB Report ---------- */
+.cr{--cr1:#2778b9;--cr2:#e9a23b;--cr3:#0e8a57;--cr4:#7c5cc4;color:var(--ink)}
+#crDash{margin-top:16px}#crDash .cr{margin-bottom:14px}
+.cr-lead{font-size:16px;line-height:1.7;margin:0}.cr-lead b{font-family:var(--f-num)}
+.cr-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cr-k>div,.cr-c{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0}
+.cr-k>div{padding:14px 16px;border-top:3px solid var(--cr1)}.cr-k>div.bad{border-top-color:var(--dn)}.cr-k>div.good{border-top-color:var(--up)}
+.cr-k .l,.cr-k .x{color:var(--mute);font-size:12.5px;line-height:1.5}.cr-k .v{font:700 23px/1.4 var(--f-num);white-space:nowrap}
+.cr-k .bad .v{color:var(--dn)}.cr-k .good .v{color:var(--up)}
+.cr-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cr-c{padding:16px 18px}
+.cr-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.cr-c h3{font-size:16px;font-weight:700;line-height:1.5;margin:0}.cr-c .s{color:var(--mute);font-size:12.5px;line-height:1.5;margin:0 0 8px}
+.cr-r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 6.2em 3.8em;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.cr-r .t{height:14px;min-width:0}.cr-r .t i{display:block;height:14px;min-width:2px;border-radius:0 3px 3px 0;background:var(--cr1)}
+.cr-r .n{text-align:right;font:600 13.5px var(--f-num);white-space:nowrap}.cr-r .p{text-align:right;color:var(--mute);font:500 12.5px var(--f-num);white-space:nowrap}
+.cr-s{display:flex;gap:2px;height:32px;margin:4px 0 8px}.cr-s i{display:block;height:100%;border-radius:2px;min-width:2px}
+.cr-l{display:grid;grid-template-columns:12px minmax(0,1fr) auto 4em;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.cr-l i{width:12px;height:12px;border-radius:2px}.cr-l .n{font:600 13.5px var(--f-num);text-align:right;white-space:nowrap}.cr-l b{font:700 13.5px var(--f-num);text-align:right}
+.cr-m{display:flex;align-items:flex-end;gap:6px;height:190px;border-bottom:1px solid var(--mute)}
+.cr-m div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cr-m b{font:600 12.5px/1.6 var(--f-num)}.cr-m i{display:block;width:72%;border-radius:3px 3px 0 0;background:var(--cr1)}
+.cr-ml{display:flex;gap:6px;padding-top:4px}.cr-ml span{flex:1;min-width:0;text-align:center;font-size:12px;line-height:1.6;color:var(--mute);white-space:nowrap}
+.cr-w{overflow-x:auto}
+.cr-t{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.cr-t th{font-size:12px;font-weight:600;color:var(--mute);text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cr-t td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cr-t th:first-child,.cr-t td:first-child{text-align:left;padding-left:0}.cr-t th:last-child,.cr-t td:last-child{padding-right:0}
+.cr-t tr.tot td{font-weight:700;border-bottom-color:var(--mute)}.cr-t tr.neg td{color:var(--dn)}
+.cr-n{margin:6px 0 0;padding-left:1.3em;font-size:14px;line-height:1.7}.cr-n li{margin:4px 0}
+.cr-c .seg button{padding:6px 11px;font-size:12.5px}
+@media (max-width:1240px){.cr-k{grid-template-columns:repeat(6,minmax(0,1fr))}.cr-k>div{grid-column:span 2}.cr-k>div:nth-child(-n+2){grid-column:span 3}}
+@media (max-width:1180px){.cr-2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-k>div,.cr-k>div:nth-child(-n+2){grid-column:auto}.cr-k>div:first-child{grid-column:1/-1}.cr-k .v{font-size:20px}
+  .cr-r{grid-template-columns:minmax(0,1fr) auto 3.8em;gap:2px 10px}.cr-r .t{grid-column:1/-1;grid-row:2}.cr-c{padding:14px}.cr-t{font-size:12px}.cr-t th{font-size:11px}.cr-t th,.cr-t td{padding-left:4px;padding-right:4px}.cr-m{gap:3px}.cr-ml{gap:3px}.cr-ml span{font-size:10.5px}}
+/* ໜ້າ A4 (PDF): ສີສະຫວ່າງ ແລະ ຂະໜາດຄົງທີ່ ບໍ່ຂຶ້ນກັບໜ້າຈໍ */
+.ac-pg .cr{--card:#fff;--ink:#1d2633;--mute:#5b6675;--line:#dde3ea;--dn:#b8453a;--up:#1c7444;margin-bottom:9px}
+.ac-pg .cr-lead{font-size:12.5px;line-height:1.65}
+.ac-pg .cr-k{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.ac-pg .cr-k>div,.ac-pg .cr-k>div:nth-child(-n+2){grid-column:auto;padding:7px 9px;border-radius:6px}.ac-pg .cr-k>div{border-top:3px solid var(--cr1)}.ac-pg .cr-k>div.bad{border-top-color:var(--dn)}.ac-pg .cr-k>div.good{border-top-color:var(--up)}
+.ac-pg .cr-k .l,.ac-pg .cr-k .x{font-size:9.5px}.ac-pg .cr-k .v{font-size:16.5px}
+.ac-pg .cr-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ac-pg .cr-c{padding:10px 12px;border-radius:6px}.ac-pg .cr-c h3{font-size:12.5px;color:#1f5fa8}.ac-pg .cr-c .s{font-size:9.5px;margin-bottom:5px}
+.ac-pg .cr-r{grid-template-columns:minmax(0,9.2em) minmax(0,1fr) 5.8em 3.6em;gap:6px;font-size:10.5px;padding:2.5px 0}.ac-pg .cr-r .t{grid-column:auto;grid-row:auto}
+.ac-pg .cr-r .t,.ac-pg .cr-r .t i{height:10px}.ac-pg .cr-r .n{font-size:10.5px}.ac-pg .cr-r .p{font-size:9.5px}
+.ac-pg .cr-s{height:22px;margin:2px 0 6px}.ac-pg .cr-l{font-size:10.5px;padding:4px 0;grid-template-columns:10px minmax(0,1fr) auto 3.6em}.ac-pg .cr-l i{width:9px;height:9px}.ac-pg .cr-l .n,.ac-pg .cr-l b{font-size:10.5px}
+.ac-pg .cr-m{height:118px;gap:5px}.ac-pg .cr-m b{font-size:9.5px}.ac-pg .cr-ml{gap:5px}.ac-pg .cr-ml span{font-size:9.5px}
+.ac-pg .cr-w{overflow:visible}.ac-pg .cr-t{font-size:10.5px}.ac-pg .cr-t th{font-size:9.5px;padding:3px 4px}.ac-pg .cr-t td{padding:4px}
+.ac-pg .cr-t th:first-child,.ac-pg .cr-t td:first-child{padding-left:0}.ac-pg .cr-t th:last-child,.ac-pg .cr-t td:last-child{padding-right:0}
+.ac-pg .cr-n{font-size:10.5px;margin-top:3px}.ac-pg .cr-n li{margin:2px 0}
+.ac-pg .cr,.ac-pg .cr *{font-family:'Noto Sans Lao','Noto Sans',sans-serif}
+.ac-pg .cr-k .v{line-height:1.5}.ac-pg .cr-r .n,.ac-pg .cr-r .p,.ac-pg .cr-l .n,.ac-pg .cr-l b{line-height:1.55}
 </style>
 </head>
 <body>
@@ -680,6 +731,7 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
     <button class="tab" data-pg="avg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-7"/><path d="M4 9h16" stroke-dasharray="2 2.5"/></svg><span>ຄິດໄລ່ຍອດສະເລ່ຍເງິນຝາກ</span></button>
     <button class="tab" data-pg="acs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.6A9 9 0 0 1 20.4 9H15z"/></svg><span>ລາຍງານຍອດລວມບັນຊີ ແຍກຕາມສະກຸນເງິນ</span></button>
     <button class="tab" data-pg="fd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1.2M15.5 11.5h-1.2M7 19v2M17 19v2"/></svg><span>ລາຍງານເງິນຝາກປະຈຳ</span></button>
+    <button class="tab" data-pg="crb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/></svg><span>CRB Report</span></button>
     <button class="tab" data-pg="int"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>ຄຳນວນດອກເບ້ຍ</span></button>
     <div class="snav-sep">ລາຍງານປະຈຳອາທິດ</div>
     <button class="tab on" data-pg="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><span>ລາຍງານ</span></button>
@@ -827,6 +879,29 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
       <div class="bl-tw"><table class="bl-t fd-t"><thead><tr><th>ອັນດັບ</th><th>ລູກຄ້າ</th><th>ສັນຍາ</th><th class="r">ຍອດເງິນ</th><th>ວັນເປີດບັນຊີ</th><th>ວັນຄົບກຳນົດ</th><th>ເຫຼືອອີກ</th></tr></thead><tbody id="fdTbody"></tbody></table></div>
     </section>
     <div class="ac-pages" id="fdPages"></div>
+  </section>
+
+  <!-- ================= CRB Report (ບໍ່ລວມໃນລາຍງານ) ================= -->
+  <section class="page" id="pg-crb">
+    <div class="card pad">
+      <h2 class="pt" style="margin-bottom:4px">CRB Report — ສະຫຼຸບເງິນຝາກ, ເງິນສົດ ແລະ ຜົນດຳເນີນງານ</h2>
+      <div class="hint bl-priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        ອັບໂຫຼດໄຟລ໌ CRB (.xlsx) ຈາກ T24 — ປະມວນຜົນໃນ browser ຂອງທ່ານເທົ່ານັ້ນ, ບໍ່ບັນທຶກລົງຖານຂໍ້ມູນ ແລະ ບໍ່ສະແດງຊື່ລູກຄ້າ.</div>
+      <label class="bl-drop" id="crDrop">
+        <input type="file" id="crFile" accept=".xlsx,.xls,.xlsm,.csv">
+        <span class="bl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <span class="bl-txt"><strong id="crTitle">ລາກໄຟລ໌ມາວາງບ່ອນນີ້ ຫຼື ກົດເພື່ອເລືອກໄຟລ໌</strong><span class="hint" id="crHint">ໄຟລ໌ CRB ທີ່ມີຄໍລຳ GL LINE, CURRENCY, CONTRACT BAL, LOCAL CURRENCY BAL</span></span>
+        <span class="btn pri sm bl-pill">ເລືອກໄຟລ໌</span>
+      </label>
+      <div class="bl-tool">
+        <span class="hint" id="crCount">ຍັງບໍ່ມີໄຟລ໌</span>
+        <span style="flex:1"></span>
+        <button class="btn ghost bl-rst" id="crReset" disabled title="ລ້າງຂໍ້ມູນທີ່ອັບໂຫຼດ ແລະ ເລີ່ມໃໝ່"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+        <button class="btn pri" id="crPdf" disabled>ດາວໂຫຼດ PDF</button>
+      </div>
+      <div id="crMsgs" style="margin-top:12px"></div>
+    </div>
+    <div id="crDash"></div>
   </section>
 
   <!-- ================= ຄຳນວນດອກເບ້ຍເງິນຝາກ (ບໍ່ລວມໃນລາຍງານ) ================= -->
@@ -1119,7 +1194,7 @@ function go(pg){
   if(pg==='mob')loadRecords('mob');
   if(pg==='p1000')loadRecords('p1000');
   if(pg==='set')renderSettings();
-  if(pg==='bal'||pg==='avg')loadXlsxLib();
+  if(pg==='bal'||pg==='avg'||pg==='crb')loadXlsxLib();
   if(pg==='int')inRender();
   if(pg==='acs')acFit();
   if(pg==='fd')fdFit();
@@ -2775,8 +2850,199 @@ blEl('fdQ').addEventListener('input',e=>{FD.q=e.target.value;fdList()});
 $('#kpBox').addEventListener('click',e=>{const r=e.target.closest('[data-fdno]');if(r&&FD.S)fdPop(r.dataset.fdno)});
 if(window.ResizeObserver)new ResizeObserver(()=>fdFit()).observe(blEl('fdPages'));else window.addEventListener('resize',fdFit);
 
+/* ===================== CRB Report (ອ່ານໃນ browser ເທົ່ານັ້ນ · ບໍ່ສະແດງຊື່ລູກຄ້າ) ===================== */
+const CR={S:null,fileName:'',scope:'all'};
+const CR_COLS={gl:['glline'],bol:['bolline'],br:['branch'],no:['contract'],cur:['currency'],type:['assettype'],name:['customer'],bal:['contractbal'],lak:['localcurrencybal'],rate:['intrate'],open:['openingdate'],end:['maturitydate'],cat:['category'],proc:['processingdate'],cid:['customerid'],occ:['occupation']};
+const CR_NEED=['gl','bol','no','cur','type','bal','lak','cid','proc'];
+const CR_CUR=['LAK','THB','USD','CNY','EUR'];
+const CR_MON=['ມ.ກ.','ກ.ພ.','ມ.ນ.','ມ.ສ.','ພ.ພ.','ມິ.ຖ.','ກ.ລ.','ສ.ຫ.','ກ.ຍ.','ຕ.ລ.','ພ.ຈ.','ທ.ວ.'];
+const crMsg=(kind,html)=>{blEl('crMsgs').innerHTML=html?`<div class="note${kind?' '+kind:''}">${html}</div>`:''};
+const crSum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+const crFix=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* 1 ຕື້ = 1,000 ລ້ານ */
+const crM=v=>{const a=Math.abs(v);return a>=1e9?crFix(v/1e9,2)+' ຕື້':a>=1e6?crFix(v/1e6,1)+' ລ້ານ':crFix(v,0)};
+const crCurs=rows=>[...new Set(rows.map(r=>r.cur))].sort((a,b)=>{const i=CR_CUR.indexOf(a),j=CR_CUR.indexOf(b);return(i<0?99:i)-(j<0?99:j)||(a<b?-1:1)});
+function crParse(aoa){
+  let h=-1,ix={};
+  for(let r=0;r<Math.min(aoa.length,40);r++){
+    const n=(aoa[r]||[]).map(blNorm),t={};Object.keys(CR_COLS).forEach(k=>{t[k]=n.findIndex(x=>CR_COLS[k].includes(x))});
+    if(t.gl>=0&&t.lak>=0){h=r;ix=t;break}
+  }
+  if(h<0)return{err:'ບໍ່ພົບຫົວຄໍລຳ GL LINE ແລະ LOCAL CURRENCY BAL. ກະລຸນາເລືອກໄຟລ໌ CRB ທີ່ export ຈາກ T24.'};
+  const miss=CR_NEED.filter(k=>ix[k]<0);
+  if(miss.length)return{err:'ໄຟລ໌ຂາດຄໍລຳ: '+miss.map(k=>({gl:'GL LINE',bol:'BOL LINE',no:'CONTRACT',cur:'CURRENCY',type:'ASSET TYPE',bal:'CONTRACT BAL',lak:'LOCAL CURRENCY BAL',cid:'CUSTOMER ID',proc:'PROCESSING DATE'}[k])).join(', ')};
+  /* ຍອດລວມແຕ່ລະສະກຸນ ທີ່ຢູ່ເທິງຫົວຕາຕະລາງ (ໃຊ້ກວດທຽບ) */
+  const head={};
+  for(let r=0;r<h;r++){const a=aoa[r]||[],i=a.findIndex(x=>/^[A-Z]{3}$/.test(String(x==null?'':x).trim()));
+    if(i>=0){const v=blParseNum(a[i+2]);if(Number.isFinite(v))head[String(a[i]).trim()]=v}}
+  const s=(a,k)=>ix[k]<0||a[ix[k]]==null?'':String(a[ix[k]]).trim();
+  const rows=[];let bad=0;
+  for(let r=h+1;r<aoa.length;r++){
+    const a=aoa[r]||[],gl=s(a,'gl');if(!/^\d+$/.test(gl))continue;
+    const bal=blParseNum(a[ix.bal]),lak=blParseNum(a[ix.lak]);
+    if(!Number.isFinite(lak)){bad++;continue}
+    rows.push({gl:gl.padStart(4,'0'),bol:s(a,'bol'),br:s(a,'br'),no:s(a,'no'),cur:s(a,'cur').toUpperCase(),type:s(a,'type').toUpperCase(),name:s(a,'name'),
+      bal:Number.isFinite(bal)?bal:0,lak,rate:ix.rate<0?NaN:blParseNum(a[ix.rate]),open:fdDate(s(a,'open')),end:fdDate(s(a,'end')),cat:s(a,'cat'),proc:fdDate(s(a,'proc')),cid:s(a,'cid'),occ:s(a,'occ')});
+  }
+  if(!rows.length)return{err:'ໄຟລ໌ບໍ່ມີແຖວຂໍ້ມູນ.'};
+  return{rows,head,bad,hasOcc:ix.occ>=0};
+}
+function crCompute(p){
+  const S={n:p.rows.length,bad:p.bad},casa=[],td=[],intr=[],loan=[],cash=[],ibr=[],asset=[],liab=[],exp=[],inc=[],eq=[];
+  /* ກຳໄລ/ຂາດທຶນອັດຕາແລກປ່ຽນ: T24 ສະແດງຊຸດດຽວກັນທັງ GL 4304 (ລາຍຈ່າຍ) ແລະ 5180 (ລາຍຮັບ) — ນັບເທື່ອດຽວ */
+  const sig=g=>p.rows.filter(r=>r.gl===g).map(r=>[r.no,r.cur,r.bal.toFixed(2),r.lak.toFixed(2)].join('|')).sort().join(';');
+  const a4=sig('4304'),dup=a4!==''&&a4===sig('5180');
+  S.dup=dup?crSum(p.rows.filter(r=>r.gl==='5180'),r=>r.lak):0;S.hasDup=dup;
+  p.rows.forEach(r=>{
+    if(dup&&r.gl===(S.dup>=0?'4304':'5180'))return;
+    if(r.cid){
+      if(/^\d+$/.test(r.type))intr.push(r);
+      else if(/^LD\d/i.test(r.no))(r.lak>=0?td:loan).push(r);
+      else(r.lak>=0?casa:loan).push(r);
+      return;
+    }
+    const b=r.bol[0];
+    if(b==='4')exp.push(r);else if(b==='5')inc.push(r);else if(b==='3')eq.push(r);
+    else if(/^1101/.test(r.bol))cash.push(r);
+    else if(r.gl==='2505')ibr.push(r);
+    else if(b==='1')asset.push(r);else liab.push(r);
+  });
+  const L=r=>r.lak,isAtm=r=>r.gl==='0010'||/\bATM\b/i.test(r.name),vault=cash.filter(r=>!isAtm(r));
+  S.date=Math.max(...p.rows.map(r=>r.proc||0))||null;
+  S.branch=[...new Set(p.rows.map(r=>r.br).filter(Boolean))].join(', ');
+  S.casa=crSum(casa,L);S.td=crSum(td,L);S.dep=S.casa+S.td;S.accounts=casa.length;
+  S.vault=-crSum(vault,L);S.atm=-crSum(cash.filter(isAtm),L);S.cash=S.vault+S.atm;
+  S.ibr=-crSum(ibr,L);S.loan=-crSum(loan,L);S.other=-crSum(asset,L);
+  const iPay=crSum(intr.filter(r=>r.lak>=0),L),iRec=-crSum(intr.filter(r=>r.lak<0),L);
+  S.inc=crSum(inc,L);S.exp=-crSum(exp,L);S.net=S.inc-S.exp;
+  /* ລູກຄ້າ: ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງຄົນດຽວກັນ. ເກຣດ A, B = ຍອດສູງສຸດອັນດັບ 1, 2 */
+  const by={};casa.forEach(r=>{by[r.cid]=(by[r.cid]||0)+r.lak});
+  const cu=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  S.customers=cu.length;const top=cu.slice(0,2);S.topN=top.length;S.top=top.reduce((s,x)=>s+x[1],0);
+  S.rest=S.dep-S.top;S.restN=Math.max(0,cu.length-2);S.restAvg=S.restN?(S.casa-S.top)/S.restN:0;
+  S.conc=top.map((x,i)=>({l:'ລູກຄ້າເກຣດ '+'AB'[i],v:x[1],n:1})).concat([{l:'ລູກຄ້າອື່ນ (ກະແສ/ປະຢັດ)',v:S.casa-S.top,n:S.restN},{l:'ເງິນຝາກມີກຳນົດ',v:S.td,n:new Set(td.map(r=>r.cid)).size}]).filter(x=>x.v>0);
+  const topIds=new Set(top.map(x=>x[0]));
+  const ccy=a=>{const t=crSum(a,L)||1;return crCurs(a).map(c=>{const x=a.filter(r=>r.cur===c),v=crSum(x,L);return{c,n:x.length,bal:crSum(x,r=>r.bal),v,p:v/t*100}}).sort((x,y)=>y.v-x.v)};
+  S.ccy={all:ccy(casa),rest:ccy(casa.filter(r=>!topIds.has(r.cid)))};
+  /* ບັນຊີເປີດໃໝ່: ສູງສຸດ 12 ເດືອນ ນັບຮອດເດືອນຂອງລາຍງານ */
+  const ym=ms=>{const d=new Date(ms);return d.getUTCFullYear()*12+d.getUTCMonth()},op=casa.filter(r=>r.open!=null);
+  S.months=[];
+  if(op.length&&S.date){const last=ym(S.date),first=Math.max(last-11,Math.min(...op.map(r=>ym(r.open))));
+    for(let m=first;m<=last;m++){const x=op.filter(r=>ym(r.open)===m);S.months.push({y:Math.floor(m/12),l:CR_MON[m%12],n:x.length,v:crSum(x,L)})}}
+  S.monthsT=!S.months.length?'':S.months[0].y===S.months[S.months.length-1].y?String(S.months[0].y):S.months[0].l+' '+S.months[0].y+' – '+S.months[S.months.length-1].l+' '+S.months[S.months.length-1].y;
+  S.sizes=[['ຕ່ຳກວ່າ 1 ແສນ',0,1e5],['1 ແສນ – 1 ລ້ານ',1e5,1e6],['1 – 10 ລ້ານ',1e6,1e7],['10 – 100 ລ້ານ',1e7,1e8],['100 ລ້ານຂຶ້ນໄປ',1e8,Infinity]].map(([l,a,b])=>{const x=cu.filter(c=>c[1]>=a&&c[1]<b);return{l,n:x.length,v:x.reduce((s,c)=>s+c[1],0)}});
+  S.cur=crCurs(vault.concat(casa)).map(c=>{const v=vault.filter(r=>r.cur===c),d=casa.filter(r=>r.cur===c);return{c,v:-crSum(v,r=>r.bal),vl:-crSum(v,L),d:crSum(d,r=>r.bal),dl:crSum(d,L)}});
+  const g={};td.forEach(r=>{let m=999,l='ບໍ່ລະບຸ';
+    if(r.open!=null&&r.end!=null){const a=new Date(r.open),b=new Date(r.end),dd=Math.round((r.end-r.open)/864e5);m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth()+(b.getUTCDate()-a.getUTCDate()>15?1:b.getUTCDate()-a.getUTCDate()<-15?-1:0);
+      if(dd<28){m=dd/31;l=dd+' ວັນ'}else l=m+' ເດືອນ'}
+    const k=l+' '+r.cur,x=g[k]||(g[k]={k,m,c:r.cur,n:0,bal:0,ra:0,end:null});x.n++;x.bal+=r.bal;x.ra+=r.bal*(r.rate||0);if(r.end!=null&&(x.end==null||r.end<x.end))x.end=r.end});
+  S.tds=Object.values(g).sort((a,b)=>a.m-b.m||CR_CUR.indexOf(a.c)-CR_CUR.indexOf(b.c));
+  /* ລາຍຈ່າຍ: ດອກເບ້ຍເງິນຝາກ (BOL 4102), ບໍລິຫານ (BOL 44) 8 GL ໃຫຍ່ສຸດ, ອື່ນໆຕາມ GL */
+  const E={},adm={};exp.forEach(r=>{const v=-r.lak;
+    if(/^4102/.test(r.bol))E['ດອກເບ້ຍເງິນຝາກ']=(E['ດອກເບ້ຍເງິນຝາກ']||0)+v;
+    else if(/^44/.test(r.bol))adm['GL '+r.gl]=(adm['GL '+r.gl]||0)+v;
+    else{const k='GL '+r.gl+(r.cat?' ('+r.cat+')':'');E[k]=(E[k]||0)+v}});
+  const al=Object.entries(adm).sort((a,b)=>b[1]-a[1]);al.slice(0,8).forEach(x=>{E[x[0]]=x[1]});
+  if(al.length>8)E['ບໍລິຫານອື່ນ ('+(al.length-8)+' GL)']=al.slice(8).reduce((s,x)=>s+x[1],0);
+  S.exps=Object.entries(E).map(([l,v])=>({l,v,p:S.exp?v/S.exp*100:0})).filter(x=>Math.abs(x.v)>=1).sort((a,b)=>b.v-a.v);
+  const A=[['ເງິນສົດໃນຕູ້ເຊບ',S.vault],['ເງິນສົດໃນ ATM',S.atm],['ເງິນກູ້ ແລະ ເບີກເກີນບັນຊີ',S.loan],['ດອກເບ້ຍຄ້າງຮັບ',iRec],['ຍອດລະຫວ່າງສາຂາ (GL 2505)',S.ibr>=0?S.ibr:0],['ຊັບສິນອື່ນ (ຈ່າຍລ່ວງໜ້າ)',S.other]];
+  const B=[['ເງິນຝາກກະແສ/ປະຢັດ',S.casa],['ເງິນຝາກມີກຳນົດ',S.td],['ດອກເບ້ຍຄ້າງຈ່າຍ',iPay],['ຍອດລະຫວ່າງສາຂາ (GL 2505)',S.ibr<0?-S.ibr:0],['ໜີ້ສິນອື່ນ (ຄ້າງຈ່າຍ)',crSum(liab,L)],['ທຶນ',crSum(eq,L)]];
+  const nz=a=>a.filter(x=>Math.abs(x[1])>=1),tt=a=>a.reduce((s,x)=>s+x[1],0);
+  S.assets=tt(A);S.liabs=tt(B);
+  S.bs=[...nz(A),['ລວມຊັບສິນ',S.assets,'tot'],...nz(B),['ລວມໜີ້ສິນ',S.liabs,'tot'],[S.net<0?'ຂາດທຶນ':'ກຳໄລ',S.net,S.net<0?'tot neg':'tot']];
+  /* ກວດທຽບ */
+  S.diff=crSum(p.rows,L);S.gap=S.assets-S.liabs-S.net;
+  S.headBad=Object.keys(p.head).filter(c=>Math.abs(crSum(p.rows.filter(r=>r.cur===c),L)-p.head[c])>1);S.headN=Object.keys(p.head).length;
+  const cr=casa.concat(td);S.occN=p.hasOcc?cr.filter(r=>!r.occ).length:cr.length;S.occAll=cr.length;
+  return S;
+}
+function crWatch(S){
+  const w=[];
+  if(S.topN===2&&S.dep&&S.top/S.dep>=.5)w.push(`ລູກຄ້າເກຣດ A ແລະ ເກຣດ B ຖືເງິນຝາກ ${crFix(S.top/S.dep*100,1)}% ຂອງທັງໝົດ. ຍອດຄາດຄະເນປະຈຳອາທິດຄວນແຍກ 2 ຄົນນີ້ອອກ. ອີກ ${acInt(S.restN)} ຄົນ ມີຍອດສະເລ່ຍ ${crM(S.restAvg)}ກີບຕໍ່ຄົນ.`);
+  S.cur.forEach(x=>{if(x.c!=='LAK'&&x.dl>=1e8&&x.v<x.d*.1)w.push(`ລູກຄ້າຝາກ ${crFix(x.d,0)} ${esc(x.c)} ແຕ່ໃນຕູ້ເຊບມີ ${crFix(x.v,0)} ${esc(x.c)}. ການຖອນກ້ອນໃຫຍ່ຕ້ອງກຽມເງິນລ່ວງໜ້າ.`)});
+  if(S.hasDup&&Math.abs(S.dup)>=1)w.push(`ລາຍການຊຸດດຽວກັນ ${crFix(S.dup,2)} ກີບ ສະແດງທັງໃນ GL 4304 ແລະ 5180 (ຍອດລວມທັງໄຟລ໌ຕ່າງຈາກສູນ ${crFix(S.diff,2)} ກີບ), ຄວນຖາມຝ່າຍບັນຊີ. ໜ້ານີ້ນັບເທື່ອດຽວ.`);
+  if(Math.abs(S.gap)>1)w.push(`ຊັບສິນ, ໜີ້ສິນ ແລະ ຜົນດຳເນີນງານ ຕ່າງກັນ ${crFix(S.gap,2)} ກີບ. ກະລຸນາກວດໄຟລ໌ຕົ້ນສະບັບ.`);
+  if(S.headBad.length)w.push(`ຍອດລວມ ${esc(S.headBad.join(', '))} ບໍ່ກົງກັບຍອດຢູ່ຫົວໄຟລ໌.`);
+  if(S.bad)w.push(`ມີ ${acInt(S.bad)} ແຖວ ທີ່ອ່ານຍອດເງິນບໍ່ໄດ້ ແລະ ບໍ່ໄດ້ນັບລວມ.`);
+  if(S.occAll&&S.occN===S.occAll)w.push('ຊ່ອງອາຊີບ (OCCUPATION) ຂອງລູກຄ້າ ຫວ່າງທຸກແຖວ.');
+  else if(S.occN)w.push(`ຊ່ອງອາຊີບ (OCCUPATION) ຫວ່າງ ${acInt(S.occN)} ຈາກ ${acInt(S.occAll)} ບັນຊີ.`);
+  return w.length?w:['ບໍ່ມີລາຍການທີ່ເຂົ້າເງື່ອນໄຂແຈ້ງເຕືອນ.'];
+}
+/* ສ່ວນຕ່າງໆຂອງ dashboard: ໃຊ້ຮ່ວມທັງໜ້າຈໍ ແລະ PDF */
+function crBlocks(S,pdf){
+  const card=(t,s,b,x)=>`<div class="cr-c"><div class="cr-h"><h3>${t}</h3>${x||''}</div><p class="s">${s}</p>${b}</div>`;
+  const bars=(a,v,main,side,tip)=>{const mx=Math.max(1,...a.map(v));return a.map(d=>`<div class="cr-r" title="${esc(tip(d))}"><span>${esc(d.l||d.c)}</span><div class="t"><i style="width:${Math.max(0,v(d)/mx*100).toFixed(1)}%"></i></div><span class="n">${main(d)}</span><span class="p">${side(d)}</span></div>`).join('')};
+  const tbl=(h,r)=>`<div class="cr-w"><table class="cr-t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`;
+  const tr=(c,k)=>`<tr${k?` class="${k}"`:''}>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  const kp=(l,v,x,k)=>`<div class="${k||''}"><div class="l">${l}</div><div class="v">${v}</div><div class="x">${x}</div></div>`;
+  const col=['var(--cr1)','var(--cr2)','var(--cr3)','var(--cr4)'],loss=S.net<0,sc=S.topN===2?CR.scope:'all';
+  const B=[];
+  B.push(`<div class="cr"><p class="cr-lead">ເງິນຝາກລວມ <b>${crM(S.dep)}</b>ກີບ`+(S.topN===2&&S.dep?` ແລະ <b>${crFix(S.top/S.dep*100,1)}%</b> ເປັນຂອງລູກຄ້າ 2 ຄົນ. ຖ້າບໍ່ນັບ 2 ຄົນນີ້ ຈະເຫຼືອ <b>${crM(S.rest)}</b>ກີບ.`:'.')+`</p></div>`);
+  B.push(`<div class="cr"><div class="cr-k">`+kp('ເງິນຝາກລວມ',crM(S.dep),`ກະແສ/ປະຢັດ ${crM(S.casa)}<br>ມີກຳນົດ ${crM(S.td)}`)+kp('ເງິນສົດ',crM(S.cash),`ຕູ້ເຊບ ${crM(S.vault)}<br>ATM ${crM(S.atm)}`)+
+    kp('ຍອດລະຫວ່າງສາຂາ',crM(S.ibr),'GL 2505 ສຸດທິ')+kp('ລູກຄ້າກະແສ/ປະຢັດ',acInt(S.customers),acInt(S.accounts)+' ບັນຊີ')+
+    kp(loss?'ຂາດທຶນ':'ກຳໄລ',crM(Math.abs(S.net)),`ລາຍຮັບ ${crM(S.inc)}<br>ລາຍຈ່າຍ ${crM(S.exp)}`,loss?'bad':'good')+`</div></div>`);
+  const c1=card('ເງິນຝາກຢູ່ກັບໃຜ','ສັດສ່ວນຂອງເງິນຝາກລວມ, ປິດຊື່ລູກຄ້າ',`<div class="cr-s">${S.conc.map((x,i)=>`<i style="flex:${(x.v/S.dep*100).toFixed(2)} 1 0;background:${col[i]}" title="${esc(x.l)}: ${crM(x.v)}ກີບ"></i>`).join('')}</div>`+
+    S.conc.map((x,i)=>`<div class="cr-l"><i style="background:${col[i]}"></i><span>${esc(x.l)}</span><span class="n">${crM(x.v)}</span><b>${crFix(x.v/S.dep*100,1)}%</b></div>`).join(''));
+  const seg=pdf||S.topN<2?'':`<div class="seg" role="group" aria-label="ເລືອກລູກຄ້າ"><button type="button" data-crs="all" aria-pressed="${sc==='all'}" class="${sc==='all'?'on':''}">ທັງໝົດ</button><button type="button" data-crs="rest" aria-pressed="${sc==='rest'}" class="${sc==='rest'?'on':''}">ບໍ່ນັບເກຣດ A ແລະ B</button></div>`;
+  const c2=card('ກະແສ/ປະຢັດ ແຍກສະກຸນເງິນ','ທຽບເທົ່າກີບ ແລະ ສັດສ່ວນ'+(sc==='rest'?' (ບໍ່ນັບລູກຄ້າເກຣດ A ແລະ B)':''),bars(S.ccy[sc],d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>crFix(d.bal,2)+' '+d.c+', '+d.n+' ບັນຊີ'),seg);
+  B.push(`<div class="cr cr-2">${c1}${c2}</div>`);
+  const mx=Math.max(1,...S.months.map(m=>m.n));
+  const c3=card('ບັນຊີເປີດໃໝ່ແຕ່ລະເດືອນ, '+esc(S.monthsT),'ນັບສະເພາະບັນຊີກະແສ/ປະຢັດທີ່ຍັງມີຍອດໃນໄຟລ໌',`<div class="cr-m">${S.months.map(m=>`<div title="${m.l} ${m.y}: ${m.n} ບັນຊີ, ຍອດປັດຈຸບັນ ${crM(m.v)}ກີບ"><b>${acInt(m.n)}</b><i style="height:${(m.n/mx*84).toFixed(1)}%"></i></div>`).join('')}</div><div class="cr-ml">${S.months.map(m=>`<span>${m.l}</span>`).join('')}</div>`);
+  const c4=card('ລູກຄ້າ ແຍກຕາມຂະໜາດຍອດຝາກ','ຈຳນວນຄົນ, ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ (ກີບ)',bars(S.sizes,d=>d.n,d=>acInt(d.n),()=>'ຄົນ',d=>d.n+' ຄົນ, ຍອດລວມ '+crM(d.v)+'ກີບ'));
+  B.push(`<div class="cr cr-2">${c3}${c4}</div>`);
+  const c5=card('ເງິນສົດໃນຕູ້ເຊບ ທຽບກັບເງິນຝາກ','ຍອດຕາມສະກຸນເດີມ, ເງິນຝາກນັບສະເພາະກະແສ/ປະຢັດ',tbl(['ສະກຸນ','ໃນຕູ້ເຊບ','ລູກຄ້າຝາກ','ໃນຕູ້ (ທຽບກີບ)'],S.cur.map(x=>tr([esc(x.c),crFix(x.v,0),crFix(x.d,0),crM(x.vl)]))));
+  const c6=card('ເງິນຝາກມີກຳນົດ','ດອກເບ້ຍສະເລ່ຍ % ຕໍ່ປີ, ວັນຄົບກຳນົດແມ່ນສັນຍາທຳອິດຂອງກຸ່ມ',S.tds.length?tbl(['ໄລຍະ','ສັນຍາ','ຍອດເງິນ','ດອກເບ້ຍ','ຄົບກຳນົດ'],S.tds.map(x=>tr([esc(x.k),acInt(x.n),crFix(x.bal,0),crFix(x.bal?x.ra/x.bal:0,2)+'%',fdD(x.end)]))):'<p class="s">ບໍ່ມີເງິນຝາກມີກຳນົດໃນໄຟລ໌ນີ້</p>');
+  B.push(`<div class="cr cr-2">${c5}${c6}</div>`);
+  const c7=card('ລາຍຈ່າຍໄປໃສແດ່','ກີບ ແລະ ສັດສ່ວນ. ໄຟລ໌ມີແຕ່ລະຫັດ GL ບໍ່ມີຊື່ບັນຊີ.',bars(S.exps,d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>d.l+': '+crFix(d.v,2)+' ກີບ'));
+  const c8=card('ໃບສະຫຼຸບຊັບສິນ-ໜີ້ສິນ','ກີບ',tbl(['ລາຍການ','ຍອດ'],S.bs.map(x=>tr([esc(x[0]),crFix(x[1],0)],x[2]))));
+  B.push(`<div class="cr cr-2">${c7}${c8}</div>`);
+  B.push(`<div class="cr"><div class="cr-c"><h3>ຈຸດທີ່ຄວນເບິ່ງ</h3><ul class="cr-n">${crWatch(S).map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`);
+  return B;
+}
+function crRender(){
+  const S=CR.S;if(!S)return;
+  blEl('crDash').innerHTML=crBlocks(S,false).join('');
+}
+function crClear(){
+  CR.S=null;CR.fileName='';CR.scope='all';blEl('crDash').innerHTML='';
+  blEl('crDrop').classList.remove('loaded');rstTxt(['crTitle','crHint']);blEl('crCount').textContent='ຍັງບໍ່ມີໄຟລ໌';
+  blEl('crPdf').disabled=blEl('crReset').disabled=true;
+}
+async function crLoad(file){
+  if(!file)return;crMsg('','');
+  if(!await blWaitLib())return crMsg('err','ໂຫຼດໄລບຣາຣີອ່ານ Excel ບໍ່ໄດ້ — ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.');
+  try{
+    loading(true,'ກຳລັງອ່ານໄຟລ໌...');await sleep(30);
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+    let p=null;
+    for(const sn of wb.SheetNames){const x=crParse(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null}));if(!p||!x.err)p=x;if(!x.err)break}
+    if(!p||p.err){crClear();return crMsg('err',esc(p?p.err:'ໄຟລ໌ວ່າງ.'))}
+    const S=crCompute(p);CR.S=S;CR.fileName=file.name;CR.scope='all';
+    blEl('crDrop').classList.add('loaded');blEl('crTitle').textContent=file.name;
+    blEl('crHint').textContent=acInt(S.n)+' ແຖວ · ຂໍ້ມູນວັນທີ '+fdD(S.date)+' · ກົດເພື່ອປ່ຽນໄຟລ໌';
+    blEl('crCount').textContent='ຂໍ້ມູນທ້າຍວັນ '+fdD(S.date)+(S.branch?' · ສາຂາ '+S.branch:'');
+    blEl('crPdf').disabled=blEl('crReset').disabled=false;
+    crRender();acLoadPdfLib();
+    const ok=!S.headBad.length&&Math.abs(S.gap)<=1&&!S.bad;
+    crMsg(ok?'ok':'warn',ok?'ສ້າງ dashboard ແລ້ວ — ຊັບສິນ, ໜີ້ສິນ ແລະ ຜົນດຳເນີນງານ ດຸ່ນດ່ຽງກັນ'+(S.headN?' ແລະ ຍອດກົງກັບຫົວໄຟລ໌.':'.'):'ສ້າງ dashboard ແລ້ວ — ມີຍອດທີ່ບໍ່ກົງກັນ, ເບິ່ງ "ຈຸດທີ່ຄວນເບິ່ງ" ຢູ່ລຸ່ມສຸດ.');
+  }catch(e){crClear();crMsg('err','ອ່ານໄຟລ໌ບໍ່ໄດ້: '+esc(e.message))}finally{loading(false)}
+}
+async function crPdf(){
+  const S=CR.S;if(!S)return;
+  const meta=`ຂໍ້ມູນທ້າຍວັນ ${fdD(S.date)}<br>${S.branch?'ສາຂາ '+esc(S.branch)+'<br>':''}ສ້າງເມື່ອ ${pgNow()}<br>1 ຕື້ = 1,000 ລ້ານ`;
+  const d=S.date?new Date(S.date).toISOString().slice(0,10).replace(/-/g,''):'report';
+  await pgExport([pgHead('CRB Report',meta),...crBlocks(S,true)],'CRB Report · '+fdD(S.date),'MKX_CRB_Report_'+d+'.pdf','CRB Report '+fdD(S.date),blEl('crPdf'),m=>crMsg('err',esc(m)));
+}
+blEl('crFile').addEventListener('change',e=>{crLoad(e.target.files[0]);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>blEl('crDrop').addEventListener(ev,e=>{e.preventDefault();blEl('crDrop').classList.add('over')}));
+['dragleave','drop'].forEach(ev=>blEl('crDrop').addEventListener(ev,e=>{e.preventDefault();blEl('crDrop').classList.remove('over')}));
+blEl('crDrop').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)crLoad(f)});
+blEl('crPdf').addEventListener('click',crPdf);
+blEl('crReset').addEventListener('click',()=>{crClear();crMsg('','');toast('ລ້າງຂໍ້ມູນແລ້ວ — ອັບໂຫຼດໄຟລ໌ໃໝ່ໄດ້ເລີຍ')});
+blEl('crDash').addEventListener('click',e=>{const b=e.target.closest('[data-crs]');if(!b)return;CR.scope=b.dataset.crs;crRender();const n=blEl('crDash').querySelector(`[data-crs="${CR.scope}"]`);if(n)n.focus()});
+
 /* ---------- ປຸ່ມ Reset ຂອງເຄື່ອງມື (ຈັດອັນດັບ / ສະຫຼຸບບັນຊີ / ເງິນຝາກປະຈຳ) ---------- */
-const RST_TXT={};['blTitle','blHint','blPill','acTitle','acHint','fdTitle','fdHint'].forEach(id=>{RST_TXT[id]=blEl(id).textContent});
+const RST_TXT={};['blTitle','blHint','blPill','acTitle','acHint','fdTitle','fdHint','crTitle','crHint'].forEach(id=>{RST_TXT[id]=blEl(id).textContent});
 const rstTxt=ids=>ids.forEach(id=>{blEl(id).textContent=RST_TXT[id]});
 blEl('blReset').onclick=()=>{
   BL.rows=null;BL.fileName='';BL.result=null;
