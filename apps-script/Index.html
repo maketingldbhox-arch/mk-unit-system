@@ -3022,7 +3022,7 @@ function crBlocks(S,pdf){
     let nt='';
     if(S.nat){const m=S.nat.filter(x=>x.k),top=m.slice(0,8),o=m.slice(8),a=top.concat(o.length?[{l:'ສັນຊາດອື່ນ ('+o.length+')',n:crSum(o,x=>x.n),a:crSum(o,x=>x.a),p:crSum(o,x=>x.p)}]:[],S.nat.filter(x=>!x.k));
       nt=card('ສັນຊາດຂອງລູກຄ້າ',acInt(m.length)+' ສັນຊາດ, ມີຂໍ້ມູນ '+acInt(S.natGot)+' ຈາກ '+acInt(S.accK)+' ຄົນ',bars(a,d=>d.n,d=>acInt(d.n)+' ຄົນ',d=>crFix(d.p,1)+'%',d=>d.l+': '+d.n+' ຄົນ, '+d.a+' ບັນຊີ'),pdf||!CR.nat?'':nb)}
-    else if(!pdf)nt=card('ສັນຊາດຂອງລູກຄ້າ','ຈຳນວນລູກຄ້າແຍກຕາມສັນຊາດ','<div class="cr-e"><p>ໄຟລ໌ CRB ບໍ່ມີຄໍລຳສັນຊາດ. ໃຫ້ເພີ່ມໄຟລ໌ລູກຄ້າຈາກ T24 ທີ່ມີຄໍລຳ <b>CUSTOMER ID</b> ແລະ <b>NATIONALITY</b> (.xlsx ຫຼື .csv), ລະບົບຈະຈັບຄູ່ໃຫ້ເອງ.</p>'+nb+'</div>');
+    else if(!pdf)nt=card('ສັນຊາດຂອງລູກຄ້າ','ຈຳນວນລູກຄ້າແຍກຕາມສັນຊາດ','<div class="cr-e"><p>ໄຟລ໌ CRB ບໍ່ມີຄໍລຳສັນຊາດ. ໃຫ້ເພີ່ມໄຟລ໌ <b>MB_ACCOUNT_REPORT.csv</b> ຈາກ T24 (ໃຊ້ຄໍລຳ Customer ID ແລະ LDB.FX.NATION), ລະບົບຈະຈັບຄູ່ໃຫ້ເອງ.</p>'+nb+'</div>');
     B.push(nt?`<div class="cr cr-2">${ac}${nt}</div>`:`<div class="cr">${ac}</div>`);
   }
   if(S.top5.length){
@@ -3067,7 +3067,7 @@ async function crNatLoad(file){
   try{
     loading(true,'ກຳລັງອ່ານໄຟລ໌ສັນຊາດ...');await sleep(30);
     if(!await blWaitLib())throw new Error('ໂຫຼດໄລບຣາຣີອ່ານ Excel ບໍ່ໄດ້');
-    const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),IDS=['customerid','custid','customerno','customercode','cif','customer'],NS=['nationality','customernationality','nation'];
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),IDS=['customerid','custid','customerno','customercode','cif','customer'],NS=['nationality','customernationality','ldbfxnation','nation'];
     let map=null;
     for(const sn of wb.SheetNames){
       const a=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null});
@@ -3075,7 +3075,7 @@ async function crNatLoad(file){
         if(n>=0&&i!=null){map={};for(let q=r+1;q<a.length;q++){const id=crId((a[q]||[])[i]),v=String((a[q]||[])[n]==null?'':a[q][n]).trim();if(id&&v)map[id]=v}}}
       if(map)break;
     }
-    if(!map)return toast('ບໍ່ພົບຄໍລຳ CUSTOMER ID ແລະ NATIONALITY ໃນໄຟລ໌ນີ້',1);
+    if(!map)return toast('ບໍ່ພົບຄໍລຳ Customer ID ແລະ ສັນຊາດ (LDB.FX.NATION) ໃນໄຟລ໌ນີ້',1);
     CR.nat=map;CR.natFile=file.name;crApply();
     if(!CR.S.natGot){CR.nat=null;CR.natFile='';crApply();return toast('Customer ID ໃນໄຟລ໌ນີ້ ບໍ່ກົງກັບລູກຄ້າໃນ CRB',1)}
     toast('ຈັບຄູ່ສັນຊາດໄດ້ '+acInt(CR.S.natGot)+' ຈາກ '+acInt(CR.S.accK)+' ຄົນ');
