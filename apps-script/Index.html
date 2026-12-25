@@ -702,7 +702,7 @@ table.ac-t{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
 .cr-c .seg button{padding:6px 11px;font-size:12.5px}
 .cr-p th.l,.cr-p td.l{text-align:left}.cr-p td{vertical-align:middle}.cr-p .nm b{display:block;font-weight:700}.cr-p .nm small{display:block;color:var(--mute);font:500 11.5px var(--f-num)}
 .cr-p .cc{display:block;font:500 12.5px/1.6 var(--f-num)}
-.cr-g{display:inline-block;min-width:24px;text-align:center;border-radius:6px;font:700 12.5px/1.8 var(--f-num);color:#fff;background:var(--cr1)}.cr-g.gB{background:var(--cr2);color:#3a2500}
+.cr-g{display:inline-block;min-width:24px;text-align:center;border-radius:6px;font:700 12.5px/1.8 var(--f-num);color:#fff;background:var(--cr1)}.cr-g.gB{background:var(--cr2);color:#3a2500}.cr-g.gC{background:var(--cr3)}
 #crBrF[hidden]{display:none}
 .cr-e{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.65}.cr-e p{margin:0 0 10px}
 @media (max-width:1240px){.cr-k{grid-template-columns:repeat(6,minmax(0,1fr))}.cr-k>div{grid-column:span 2}.cr-k>div:nth-child(-n+2){grid-column:span 3}}
@@ -2862,12 +2862,12 @@ $('#kpBox').addEventListener('click',e=>{const r=e.target.closest('[data-fdno]')
 if(window.ResizeObserver)new ResizeObserver(()=>fdFit()).observe(blEl('fdPages'));else window.addEventListener('resize',fdFit);
 
 /* ===================== CRB Report (ອ່ານໃນ browser ເທົ່ານັ້ນ · ຊື່ລູກຄ້າ Top 5 ຢູ່ໜ້າຈໍ, ໃນ PDF ປິດໄວ້ເວັ້ນແຕ່ຜູ້ໃຊ້ເລືອກ) ===================== */
-const CR={S:null,p:null,br:'',nat:null,job:null,natFile:'',fileName:'',scope:'all'},CR_HOME='LA0010406';
+const CR={S:null,p:null,br:'',nat:null,job:null,natFile:'',fileName:'',scope:'all'},CR_HOME='LA0010406',CR_G1=1e9;
 const CR_COLS={gl:['glline'],bol:['bolline'],br:['branch'],no:['contract'],cur:['currency'],type:['assettype'],name:['customer'],bal:['contractbal'],lak:['localcurrencybal'],rate:['intrate'],open:['openingdate'],end:['maturitydate'],cat:['category'],proc:['processingdate'],cid:['customerid'],occ:['occupation'],nat:['nationality']};
 const CR_NAT={LA:'ລາວ',TH:'ໄທ',CN:'ຈີນ',VN:'ຫວຽດນາມ',KH:'ກຳປູເຈຍ',MM:'ມຽນມາ',KR:'ເກົາຫຼີໃຕ້',JP:'ຍີ່ປຸ່ນ',MY:'ມາເລເຊຍ',SG:'ສິງກະໂປ',HK:'ຮົງກົງ',TW:'ໄຕ້ຫວັນ',IN:'ອິນເດຍ',ID:'ອິນໂດເນເຊຍ',PH:'ຟີລິບປິນ',US:'ອາເມລິກາ',GB:'ອັງກິດ',FR:'ຝຣັ່ງ',DE:'ເຢຍລະມັນ',AU:'ອົດສະຕາລີ',RU:'ຣັດເຊຍ'};
 const CR_NATW={LAO:'LA',LAOS:'LA',LAOTIAN:'LA',THAI:'TH',THAILAND:'TH',CHINESE:'CN',CHINA:'CN',VIETNAMESE:'VN',VIETNAM:'VN',KOREAN:'KR',JAPANESE:'JP','ລາວ':'LA','ໄທ':'TH','ຈີນ':'CN'};
 /* ອາຊີບ: ລາຍຊື່ Job Title ຂອງ T24 ຕາມລຳດັບ, ລະຫັດເລີ່ມ 1000 ເພີ່ມເທື່ອລະ 10. ລະຫັດນອກລາຍຊື່ສະແດງເປັນຕົວເລກ */
-const CR_JOB='Trader|ຮ້ານຄ້າ|ເຈົ້າຂອງທຸລະກິດ|ຜູ້ສະໜອງສິນຄ້າ-ບໍລິການ|ນັກການທູດ|ພະນັກງານລັດຖະກອນ|ຜູ້ຮັບແລກປ່ຽນເງິນຕາ|ຜູ້ອຳນວຍການ|ຫົວໜ້າພະແນກ-ຝ່າຍ|ຫົວໜ້າຂະແໜງ-ສູນ|ນັກທ່ອງທ່ຽວ|ໄກ້ນຳທ່ຽວ|ນັກບັນຊີ|ພະນັກງານການເງິນ|ນັກກົດໝາຍ/ທະນາຍຄວາມ|ນາຍໜ້າ|ທີ່ປຶກສາ|ພະນັກງານທະນາຄານ|ການພະນັນ|ພະນັກງານຈັດຊື້|ພະນັກງານ NGO|ຄູ-ອາຈານ|ນັກສຶກສາ|ຊາວກະສິກອນ|ແພດ-ໝໍ|ພະນັກງານວິສາຫະກິດ|ຜູ້ບໍລິຫານ|ຄົນຕ່າງປະເທດ|ປະຊາຊົນທົ່ວໄປ|ແຮງງານ (ກຳມະກອນ)|ຕຳຫຼວດ|ນັກການເມືອງ|ພະນັກງານເອກະຊົນ|ກິນເບ້ຍບຳນານ|ພະນັກງານຂາຍ|ທະຫານ|ບຸກຄົນສຳຄັນ|ຊາວໜຸ່ມ'.split('|');
+const CR_JOB='Trader|ຄ້າຂາຍ|ເຈົ້າຂອງທຸລະກິດ|ຜູ້ສະໜອງສິນຄ້າ-ບໍລິການ|ນັກການທູດ|ພະນັກງານລັດຖະກອນ|ຜູ້ຮັບແລກປ່ຽນເງິນຕາ|ຜູ້ອຳນວຍການ|ຫົວໜ້າພະແນກ-ຝ່າຍ|ຫົວໜ້າຂະແໜງ-ສູນ|ນັກທ່ອງທ່ຽວ|ໄກ້ນຳທ່ຽວ|ນັກບັນຊີ|ພະນັກງານການເງິນ|ນັກກົດໝາຍ/ທະນາຍຄວາມ|ນາຍໜ້າ|ທີ່ປຶກສາ|ພະນັກງານທະນາຄານ|ການພະນັນ|ພະນັກງານຈັດຊື້|ພະນັກງານ NGO|ຄູ-ອາຈານ|ນັກສຶກສາ|ຊາວກະສິກອນ|ແພດ-ໝໍ|ພະນັກງານວິສາຫະກິດ|ຜູ້ບໍລິຫານ|ຄົນຕ່າງປະເທດ|ປະຊາຊົນທົ່ວໄປ|ແຮງງານ (ກຳມະກອນ)|ຕຳຫຼວດ|ນັກການເມືອງ|ພະນັກງານເອກະຊົນ|ກິນເບ້ຍບຳນານ|ພະນັກງານຂາຍ|ທະຫານ|ບຸກຄົນສຳຄັນ|ຊາວໜຸ່ມ'.split('|');
 const crJob=k=>{const i=(Number(k)-1000)/10;return CR_JOB[i]||'ລະຫັດ '+k};
 const crId=v=>String(v==null?'':v).replace(/\D/g,'').replace(/^0+/,'');
 const crNatKey=v=>{const t=String(v==null?'':v).trim().toUpperCase();return CR_NATW[t]||t};
@@ -2939,15 +2939,15 @@ function crCompute(all,br){
   S.ibr=-crSum(ibr,L);S.loan=-crSum(loan,L);S.other=-crSum(asset,L);
   const iPay=crSum(intr.filter(r=>r.lak>=0),L),iRec=-crSum(intr.filter(r=>r.lak<0),L);
   S.inc=crSum(inc,L);S.exp=-crSum(exp,L);S.net=S.inc-S.exp;
-  /* ລູກຄ້າ: ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງຄົນດຽວກັນ. ເກຣດ A, B = ຍອດສູງສຸດອັນດັບ 1, 2 */
+  /* ລູກຄ້າ: ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງຄົນດຽວກັນ. ຍອດເກີນ 1 ຕື້: ອັນດັບ 1 = ເກຣດ A, ຄົນອື່ນ = ເກຣດ B. ຍອດ 1 ຕື້ລົງມາ = ເກຣດ C (ລູກຄ້າທົ່ວໄປ) */
   const by={};casa.forEach(r=>{by[r.cid]=(by[r.cid]||0)+r.lak});
   const cu=Object.entries(by).sort((a,b)=>b[1]-a[1]);
-  S.customers=cu.length;const top=cu.slice(0,2);S.topN=top.length;S.top=top.reduce((s,x)=>s+x[1],0);
-  S.rest=S.dep-S.top;S.restN=Math.max(0,cu.length-2);S.restAvg=S.restN?(S.casa-S.top)/S.restN:0;
-  S.conc=top.map((x,i)=>({l:'ລູກຄ້າເກຣດ '+'AB'[i],v:x[1],n:1})).concat([{l:'ລູກຄ້າອື່ນ (ກະແສ/ປະຢັດ)',v:S.casa-S.top,n:S.restN},{l:'ເງິນຝາກມີກຳນົດ',v:S.td,n:new Set(td.map(r=>r.cid)).size}]).filter(x=>x.v>0);
+  S.customers=cu.length;const gr=(v,i)=>v<=CR_G1?'C':i===0?'A':'B',top=cu.filter(x=>x[1]>CR_G1);S.topN=top.length;S.gn=top.length>1?'ເກຣດ A ແລະ B':'ເກຣດ A';S.top=top.reduce((s,x)=>s+x[1],0);
+  S.rest=S.dep-S.top;S.restN=cu.length-top.length;S.restAvg=S.restN?(S.casa-S.top)/S.restN:0;
+  const bs=top.slice(1);S.conc=[{i:0,l:'ລູກຄ້າເກຣດ A',v:top.length?top[0][1]:0},{i:1,l:'ລູກຄ້າເກຣດ B'+(bs.length>1?' ('+bs.length+' ຄົນ)':''),v:bs.reduce((s,x)=>s+x[1],0)},{i:2,l:'ລູກຄ້າທົ່ວໄປ (ເກຣດ C)',v:S.casa-S.top},{i:3,l:'ເງິນຝາກມີກຳນົດ',v:S.td}].filter(x=>x.v>0);
   const topIds=new Set(top.map(x=>x[0]));
   S.top5=cu.slice(0,5).map(([id,v],i)=>{const x=casa.filter(r=>r.cid===id),nm={};x.forEach(r=>{if(r.name)nm[r.name]=(nm[r.name]||0)+r.lak});
-    return{i:i+1,g:'AB'[i]||'',id,name:(Object.entries(nm).sort((a,b)=>b[1]-a[1])[0]||[''])[0],n:x.length,v,c:crCurs(x).map(c=>({c,bal:crSum(x.filter(r=>r.cur===c),r=>r.bal),v:crSum(x.filter(r=>r.cur===c),L)})).sort((a,b)=>b.v-a.v)}});
+    return{i:i+1,g:gr(v,i),id,name:(Object.entries(nm).sort((a,b)=>b[1]-a[1])[0]||[''])[0],n:x.length,v,c:crCurs(x).map(c=>({c,bal:crSum(x.filter(r=>r.cur===c),r=>r.bal),v:crSum(x.filter(r=>r.cur===c),L)})).sort((a,b)=>b.v-a.v)}});
   const ccy=a=>{const t=crSum(a,L)||1;return crCurs(a).map(c=>{const x=a.filter(r=>r.cur===c),v=crSum(x,L);return{c,n:x.length,bal:crSum(x,r=>r.bal),v,p:v/t*100}}).sort((x,y)=>y.v-x.v)};
   S.ccy={all:ccy(casa),rest:ccy(casa.filter(r=>!topIds.has(r.cid)))};
   /* ບັນຊີເປີດໃໝ່: ສູງສຸດ 12 ເດືອນ ນັບຮອດເດືອນຂອງລາຍງານ */
@@ -2996,7 +2996,7 @@ function crCompute(all,br){
 }
 function crWatch(S){
   const w=[];
-  if(S.topN===2&&S.dep&&S.top/S.dep>=.5)w.push(`ລູກຄ້າເກຣດ A ແລະ ເກຣດ B ຖືເງິນຝາກ ${crFix(S.top/S.dep*100,1)}% ຂອງທັງໝົດ. ຍອດຄາດຄະເນປະຈຳອາທິດຄວນແຍກ 2 ຄົນນີ້ອອກ. ອີກ ${acInt(S.restN)} ຄົນ ມີຍອດສະເລ່ຍ ${crM(S.restAvg)}ກີບຕໍ່ຄົນ.`);
+  if(S.topN&&S.dep&&S.top/S.dep>=.5)w.push(`ລູກຄ້າ ${acInt(S.topN)} ຄົນ (${S.gn}) ຖືເງິນຝາກ ${crFix(S.top/S.dep*100,1)}% ຂອງທັງໝົດ. ຍອດຄາດຄະເນປະຈຳອາທິດຄວນແຍກກຸ່ມນີ້ອອກ. ອີກ ${acInt(S.restN)} ຄົນ ມີຍອດສະເລ່ຍ ${crM(S.restAvg)}ກີບຕໍ່ຄົນ.`);
   S.cur.forEach(x=>{if(x.c!=='LAK'&&x.dl>=1e8&&x.v<x.d*.1)w.push(`ລູກຄ້າຝາກ ${crFix(x.d,0)} ${esc(x.c)} ແຕ່ໃນຕູ້ເຊບມີ ${crFix(x.v,0)} ${esc(x.c)}. ການຖອນກ້ອນໃຫຍ່ຕ້ອງກຽມເງິນລ່ວງໜ້າ.`)});
   if(S.hasDup&&Math.abs(S.dup)>=1)w.push(`ລາຍການຊຸດດຽວກັນ ${crFix(S.dup,2)} ກີບ ສະແດງທັງໃນ GL 4304 ແລະ 5180 (ຍອດລວມທັງໄຟລ໌ຕ່າງຈາກສູນ ${crFix(S.diff,2)} ກີບ), ຄວນຖາມຝ່າຍບັນຊີ. ໜ້ານີ້ນັບເທື່ອດຽວ.`);
   if(Math.abs(S.gap)>1)w.push(`ຊັບສິນ, ໜີ້ສິນ ແລະ ຜົນດຳເນີນງານ ຕ່າງກັນ ${crFix(S.gap,2)} ກີບ. ກະລຸນາກວດໄຟລ໌ຕົ້ນສະບັບ.`);
@@ -3014,16 +3014,16 @@ function crBlocks(S,pdf){
   const tbl=(h,r)=>`<div class="cr-w"><table class="cr-t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`;
   const tr=(c,k)=>`<tr${k?` class="${k}"`:''}>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`;
   const kp=(l,v,x,k)=>`<div class="${k||''}"><div class="l">${l}</div><div class="v">${v}</div><div class="x">${x}</div></div>`;
-  const col=['var(--cr1)','var(--cr2)','var(--cr3)','var(--cr4)'],loss=S.net<0,sc=S.topN===2?CR.scope:'all';
+  const col=['var(--cr1)','var(--cr2)','var(--cr3)','var(--cr4)'],loss=S.net<0,sc=S.topN?CR.scope:'all';
   const B=[];
-  B.push(`<div class="cr"><p class="cr-lead">ເງິນຝາກລວມ <b>${crM(S.dep)}</b>ກີບ`+(S.topN===2&&S.dep?` ແລະ <b>${crFix(S.top/S.dep*100,1)}%</b> ເປັນຂອງລູກຄ້າ 2 ຄົນ. ຖ້າບໍ່ນັບ 2 ຄົນນີ້ ຈະເຫຼືອ <b>${crM(S.rest)}</b>ກີບ.`:'.')+`</p></div>`);
+  B.push(`<div class="cr"><p class="cr-lead">ເງິນຝາກລວມ <b>${crM(S.dep)}</b>ກີບ`+(S.topN&&S.dep?` ແລະ <b>${crFix(S.top/S.dep*100,1)}%</b> ເປັນຂອງລູກຄ້າ ${acInt(S.topN)} ຄົນ (${S.gn}). ຖ້າບໍ່ນັບກຸ່ມນີ້ ຈະເຫຼືອ <b>${crM(S.rest)}</b>ກີບ.`:'.')+`</p></div>`);
   B.push(`<div class="cr"><div class="cr-k">`+kp('ເງິນຝາກລວມ',crM(S.dep),`ກະແສ/ປະຢັດ ${crM(S.casa)}<br>ມີກຳນົດ ${crM(S.td)}`)+kp('ເງິນສົດ',crM(S.cash),`ຕູ້ເຊບ ${crM(S.vault)}<br>ATM ${crM(S.atm)}`)+
     kp('ຍອດລະຫວ່າງສາຂາ',crM(S.ibr),'GL 2505 ສຸດທິ')+kp('ລູກຄ້າກະແສ/ປະຢັດ',acInt(S.customers),acInt(S.accounts)+' ບັນຊີ')+
     kp(loss?'ຂາດທຶນ':'ກຳໄລ',crM(Math.abs(S.net)),`ລາຍຮັບ ${crM(S.inc)}<br>ລາຍຈ່າຍ ${crM(S.exp)}`,loss?'bad':'good')+`</div></div>`);
-  const c1=card('ເງິນຝາກຢູ່ກັບໃຜ','ສັດສ່ວນຂອງເງິນຝາກລວມ',`<div class="cr-s">${S.conc.map((x,i)=>`<i style="flex:${(x.v/S.dep*100).toFixed(2)} 1 0;background:${col[i]}" title="${esc(x.l)}: ${crM(x.v)}ກີບ"></i>`).join('')}</div>`+
-    S.conc.map((x,i)=>`<div class="cr-l"><i style="background:${col[i]}"></i><span>${esc(x.l)}</span><span class="n">${crM(x.v)}</span><b>${crFix(x.v/S.dep*100,1)}%</b></div>`).join(''));
-  const seg=pdf||S.topN<2?'':`<div class="seg" role="group" aria-label="ເລືອກລູກຄ້າ"><button type="button" data-crs="all" aria-pressed="${sc==='all'}" class="${sc==='all'?'on':''}">ທັງໝົດ</button><button type="button" data-crs="rest" aria-pressed="${sc==='rest'}" class="${sc==='rest'?'on':''}">ບໍ່ນັບເກຣດ A ແລະ B</button></div>`;
-  const c2=card('ກະແສ/ປະຢັດ ແຍກສະກຸນເງິນ','ທຽບເທົ່າກີບ ແລະ ສັດສ່ວນ'+(sc==='rest'?' (ບໍ່ນັບລູກຄ້າເກຣດ A ແລະ B)':''),bars(S.ccy[sc],d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>crFix(d.bal,2)+' '+d.c+', '+d.n+' ບັນຊີ'),seg);
+  const c1=card('ເງິນຝາກຢູ່ກັບໃຜ','ສັດສ່ວນຂອງເງິນຝາກລວມ',`<div class="cr-s">${S.conc.map((x,i)=>`<i style="flex:${(x.v/S.dep*100).toFixed(2)} 1 0;background:${col[x.i]}" title="${esc(x.l)}: ${crM(x.v)}ກີບ"></i>`).join('')}</div>`+
+    S.conc.map((x,i)=>`<div class="cr-l"><i style="background:${col[x.i]}"></i><span>${esc(x.l)}</span><span class="n">${crM(x.v)}</span><b>${crFix(x.v/S.dep*100,1)}%</b></div>`).join(''));
+  const seg=pdf||!S.topN?'':`<div class="seg" role="group" aria-label="ເລືອກລູກຄ້າ"><button type="button" data-crs="all" aria-pressed="${sc==='all'}" class="${sc==='all'?'on':''}">ທັງໝົດ</button><button type="button" data-crs="rest" aria-pressed="${sc==='rest'}" class="${sc==='rest'?'on':''}">ບໍ່ນັບ${S.gn}</button></div>`;
+  const c2=card('ກະແສ/ປະຢັດ ແຍກສະກຸນເງິນ','ທຽບເທົ່າກີບ ແລະ ສັດສ່ວນ'+(sc==='rest'?' (ບໍ່ນັບລູກຄ້າ'+S.gn+')':''),bars(S.ccy[sc],d=>d.v,d=>crM(d.v),d=>crFix(d.p,1)+'%',d=>crFix(d.bal,2)+' '+d.c+', '+d.n+' ບັນຊີ'),seg);
   B.push(`<div class="cr cr-2">${c1}${c2}</div>`);
   if(S.accN){
     const ac=card('ຈຳນວນບັນຊີລູກຄ້າ ແຍກຕາມສະກຸນເງິນ','ນັບສະເພາະບັນຊີທີ່ຍັງມີຍອດໃນ CRB. ລູກຄ້າ 1 ຄົນອາດມີຫຼາຍສະກຸນ.',tbl(['ສະກຸນ','ກະແສ/ປະຢັດ','ມີກຳນົດ','ລວມບັນຊີ','ສັດສ່ວນ','ລູກຄ້າ'],
@@ -3036,15 +3036,15 @@ function crBlocks(S,pdf){
     B.push(nt?`<div class="cr cr-2">${ac}${nt}</div>`:`<div class="cr">${ac}</div>`);
     if(S.job){
       const m=S.job.filter(x=>x.k&&x.k!=='-'),top=m.slice(0,18),o=m.slice(18),a=top.concat(o.length?[{l:'ອາຊີບອື່ນ ('+o.length+')',n:crSum(o,x=>x.n),a:crSum(o,x=>x.a),v:crSum(o,x=>x.v),p:crSum(o,x=>x.p)}]:[],S.job.filter(x=>!x.k||x.k==='-'));
-      const h=Math.ceil(a.length/2),mj=Math.max(1,...a.map(x=>x.n)),bj=x=>'<div>'+bars(x,d=>d.n,d=>acInt(d.n)+' ຄົນ',d=>crFix(d.p,1)+'%',d=>d.l+': '+d.n+' ຄົນ, '+d.a+' ບັນຊີ, ຍອດຝາກ '+crM(d.v)+'ກີບ',mj)+'</div>';
+      const h=Math.ceil(a.length/2),mj=Math.max(1,...a.map(x=>x.n)),bj=x=>'<div>'+bars(x,d=>d.n,d=>acInt(d.n)+' ຄົນ',d=>crFix(d.p,1)+'%',d=>d.l+': '+d.n+' ຄົນ'+(d.k==='1270'?'':', '+d.a+' ບັນຊີ, ຍອດຝາກ '+crM(d.v)+'ກີບ'),mj)+'</div>';
       B.push(`<div class="cr">`+card('ອາຊີບຂອງລູກຄ້າ','ມີຂໍ້ມູນ '+acInt(S.jobGot)+' ຈາກ '+acInt(S.accK)+' ຄົນ. ຊື່ອາຊີບຈັບຄູ່ຕາມລຳດັບລາຍຊື່ Job Title ຂອງ T24.','<div class="cr-2 cr-j">'+bj(a.slice(0,h))+bj(a.slice(h))+'</div>')+`</div>`);
     }
   }
   if(S.top5.length){
     const hide=pdf&&!blEl('crNames').checked;
-    B.push(`<div class="cr">`+card(`ລູກຄ້າຍອດຝາກສູງສຸດ ${S.top5.length} ອັນດັບ`,'ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ, ບໍ່ລວມເງິນຝາກມີກຳນົດ. ສັດສ່ວນທຽບກັບເງິນຝາກລວມ.'+(hide?' ປິດຊື່ລູກຄ້າ.':''),
+    B.push(`<div class="cr">`+card(`ລູກຄ້າຍອດຝາກສູງສຸດ ${S.top5.length} ອັນດັບ`,'ລວມທຸກບັນຊີກະແສ/ປະຢັດຂອງແຕ່ລະຄົນ, ບໍ່ລວມເງິນຝາກມີກຳນົດ. ສັດສ່ວນທຽບກັບເງິນຝາກລວມ. ເກຣດ C = ລູກຄ້າທົ່ວໄປ, ຍອດລວມ 1 ຕື້ລົງມາ.'+(hide?' ປິດຊື່ລູກຄ້າ.':''),
       `<div class="cr-w"><table class="cr-t cr-p"><thead><tr><th>ອັນດັບ</th><th class="l">ເກຣດ</th><th class="l">ລູກຄ້າ</th><th>ບັນຊີ</th><th>ຍອດຕາມສະກຸນ</th><th>ລວມທຽບກີບ</th><th>ສັດສ່ວນ</th></tr></thead><tbody>`+
-      S.top5.map(x=>`<tr><td>${x.i}</td><td class="l">${x.g?`<span class="cr-g g${x.g}">${x.g}</span>`:'–'}</td><td class="l nm">${hide?'ລູກຄ້າອັນດັບ '+x.i:`<b>${esc(x.name||'—')}</b><small>ID ${esc(x.id)}</small>`}</td><td>${acInt(x.n)}</td><td>${x.c.map(c=>`<span class="cc">${crFix(c.bal,0)} ${esc(c.c)}</span>`).join('')}</td><td><b>${crM(x.v)}</b></td><td>${crFix(x.v/S.dep*100,1)}%</td></tr>`).join('')+'</tbody></table></div>')+`</div>`);
+      S.top5.map(x=>`<tr><td>${x.i}</td><td class="l"><span class="cr-g g${x.g}">${x.g}</span></td><td class="l nm">${hide?'ລູກຄ້າອັນດັບ '+x.i:`<b>${esc(x.name||'—')}</b><small>ID ${esc(x.id)}</small>`}</td><td>${acInt(x.n)}</td><td>${x.c.map(c=>`<span class="cc">${crFix(c.bal,0)} ${esc(c.c)}</span>`).join('')}</td><td><b>${crM(x.v)}</b></td><td>${crFix(x.v/S.dep*100,1)}%</td></tr>`).join('')+'</tbody></table></div>')+`</div>`);
   }
   const mx=Math.max(1,...S.months.map(m=>m.n));
   const c3=card('ບັນຊີເປີດໃໝ່ແຕ່ລະເດືອນ, '+esc(S.monthsT),'ນັບສະເພາະບັນຊີກະແສ/ປະຢັດທີ່ຍັງມີຍອດໃນໄຟລ໌',`<div class="cr-m">${S.months.map(m=>`<div title="${m.l} ${m.y}: ${m.n} ບັນຊີ, ຍອດປັດຈຸບັນ ${crM(m.v)}ກີບ"><b>${acInt(m.n)}</b><i style="height:${(m.n/mx*84).toFixed(1)}%"></i></div>`).join('')}</div><div class="cr-ml">${S.months.map(m=>`<span>${m.l}</span>`).join('')}</div>`);
